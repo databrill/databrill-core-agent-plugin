@@ -22,8 +22,10 @@ Identity: `merchantId`, `marketplaceId`, `timeUnit` (`WEEK` / `MONTH` / `QUARTER
   default currency, null when there was no event of that kind and sometimes
   otherwise.
 
-Amazon's rates and shares are not stored. Each is 100 × numerator ÷ denominator,
-null when the denominator is 0:
+Amazon's rates and shares are not stored. Amazon reports each as a percentage;
+compute it as a fraction instead (0.12 means 12%), numerator ÷ denominator, null
+when the denominator is 0. `loadSqp` and the canonical reader return shares the
+same way:
 
 - `asinImpressionShare` = `asinImpressionCount` ÷ `totalQueryImpressionCount`
 - `totalClickRate` = `totalClickCount` ÷ `searchQueryVolume`
@@ -35,7 +37,7 @@ null when the denominator is 0:
 
 The counts are integers, so cast to `numeric` before dividing, or the division
 truncates to a whole number. Over more than one row, apply a formula to the
-summed counts (after Trap 1's `MAX`), never average the per-row percentages.
+summed counts (after Trap 1's `MAX`), never average the per-row shares.
 
 ## Trap 1: market totals repeat, they do not add up
 
@@ -62,8 +64,8 @@ WITH per_period AS (
 SELECT "searchQuery",
        sum(mkt_impr)   AS mkt_impr,
        sum(our_impr)   AS our_impr,
-       ROUND((sum(our_impr)  / NULLIF(sum(mkt_impr), 0)   * 100)::numeric, 3) AS impr_share_pct,
-       ROUND((sum(mkt_clicks)/ NULLIF(sum(mkt_impr), 0)   * 100)::numeric, 3) AS mkt_ctr_pct
+       sum(our_impr)   / NULLIF(sum(mkt_impr), 0) AS impr_share,
+       sum(mkt_clicks) / NULLIF(sum(mkt_impr), 0) AS mkt_ctr
 FROM per_period
 GROUP BY 1
 ORDER BY mkt_impr DESC

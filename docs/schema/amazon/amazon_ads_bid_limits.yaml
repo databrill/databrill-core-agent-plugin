@@ -1,0 +1,30 @@
+name: "amazon_ads_bid_limits"
+kind: "table"
+access: "read"
+category: "Amazon account and marketplace dimensions"
+description: "Maintained, dated Amazon Sponsored Ads documentation snapshot of the lowest and highest bid per country, product, format, charging method and campaign goal. Null bounds are unknown, never rejection rules, zero or unlimited. Withdrawn rows invalidate earlier values. Documented limits do not guarantee Ads API acceptance or cover account-specific constraints."
+primaryKey:
+  - "countryCode"
+  - "adProduct"
+  - "adFormat"
+  - "costType"
+  - "campaignGoal"
+columns: |
+  name	type	nullable	description
+  countryCode	TEXT		Country covered by this bid limit, normalized to the repository's country codes. UK is GB and UAE is AE.
+  adProduct	TEXT		Sponsored Ads product covered by this bid limit.
+  adFormat	TEXT		Ad format of the bid limit. ALL means the limit applies whatever the format.
+  costType	TEXT		Charging method of the bid: cost per click or cost per thousand viewable impressions.
+  campaignGoal	TEXT		Campaign goal of the bid limit. ALL means the limit applies whatever the goal.
+  createdAt	TIMESTAMPTZ		When this bid limit row was first persisted.
+  updatedAt	TIMESTAMPTZ		When a persisted value or status last changed. This is the incremental sync watermark; unchanged initialization does not advance it.
+  marketplaceId	TEXT	true	Explicitly mapped Amazon retail marketplace ID, when unambiguous. Null means no ID was mapped; country coverage does not imply a matching SP-API marketplace or account eligibility.
+  currency	TEXT		Currency of the published bounds, as the source names it. Bounds are never converted.
+  minimum	DOUBLE PRECISION	true	Documented lowest bid in the row's currency, when unambiguous. Null is unknown or unavailable, never zero or unlimited.
+  maximum	DOUBLE PRECISION	true	Documented highest bid in the row's currency, when unambiguous. Null is unknown or unavailable, never zero or unlimited. A documented bound does not guarantee Ads API acceptance.
+  sourceUrl	TEXT		Official Amazon documentation URL from which the reviewed source snapshot was retrieved.
+  sourceSha256	TEXT		SHA-256 of the retrieved source artifact. Identifies the snapshot rather than when Amazon verified its values.
+  dateRetrieved	DATE		Calendar date on which the source artifact was retrieved. Retrieval alone does not verify the documented bounds.
+  dateReviewed	DATE		Calendar date of the maintained snapshot review. Initialization and sync do not renew it.
+  status	TEXT		DOCUMENTED records unambiguous published bounds; UNKNOWN records unavailable or ambiguous source information, with null bounds; WITHDRAWN invalidates a previously published row.
+  notes	TEXT	true	Source interpretation, warnings about surprising published values, ambiguity, or the reason a row was withdrawn. Null means no additional note.

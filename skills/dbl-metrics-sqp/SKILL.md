@@ -1,6 +1,6 @@
 ---
 name: dbl-metrics-sqp
-description: Analyze Search Query Performance — our impressions/clicks/purchases vs the whole-market totals (impression/click/purchase share), and the top search queries. Use when the user asks about SQP, search query performance, impression share, click share, market share on keywords, or which search terms drive the category.
+description: Analyze Search Query Performance — our impressions/clicks/cart adds/purchases vs the whole-market totals (impression/click/cart-add/purchase share), and the top search queries. Use when the user asks about SQP, search query performance, impression share, click share, market share on keywords, or which search terms drive the category.
 metadata:
     type: metrics
     audience: client
@@ -11,7 +11,7 @@ metadata:
 
 Fetch SQP from the **`core`** MCP server's **`loadSqp`** tool. SQP
 reports, per search query and ASIN, our counts and the whole-market totals — so
-"share" = ours ÷ market.
+a share is ours ÷ market.
 
 ## Call
 
@@ -34,12 +34,25 @@ Example: "what's our impression share in the US and the top terms" →
 
 ## Read the output
 
-- `periods[]` — per marketplace per period: `ourImpr/marketImpr`, clicks,
-  purchases, and `imprShare/clickShare/purchShare` (percent). Rising market
-  impressions with a flat `imprShare` means the category is growing faster than
-  us.
-- `keywords[]` — top queries with our `imprShare/clickShare/purchShare`. Low
-  impr share on a high-`mktImpr` term = an acquisition opportunity.
+Both arrays carry the same fields: our and the market's impressions, clicks,
+cart adds and purchases (`ourImpressions`/`marketImpressions`,
+`ourClicks`/`marketClicks`, `ourCartAdds`/`marketCartAdds`,
+`ourPurchases`/`marketPurchases`), and our share of each (`impressionShare`,
+`clickShare`, `cartAddShare`, `purchaseShare`).
+
+A share is a **fraction, not a percentage**: `0.12` is 12%, and `0.0000567` is
+0.00567%. Multiply by 100 to show a percentage. Shares are rounded to 4
+significant figures. A share is `null` when the market count is 0: show it as
+unavailable, never as 0%.
+
+- `periods[]` — per marketplace per period. Rising market impressions with a
+  flat impression share means our impressions are growing at the same
+  proportional rate as the market.
+- `keywords[]` — top queries. Low impression share on a high-`marketImpressions`
+  term is an acquisition opportunity.
+
+Cart adds sit between clicks and purchases, so when click share is healthy and
+purchase share is weak, cart-add share says which of the two steps loses it.
 
 Note: SQP only emits ASIN-keyword rows above an impression threshold, and lags;
 missing rows can themselves be a low-velocity signal.

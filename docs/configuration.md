@@ -179,8 +179,9 @@ resolving the requested workspace.
 Each URL must authenticate as that workspace's
 Databrill-provisioned role, whose role-level `search_path` already starts with
 the configured schema. The helpers rely on that and never set the path
-themselves, so a URL pointed at the wrong workspace returns that workspace's
-data rather than an error.
+themselves, so with a URL pointed at the wrong workspace `query.ts` returns
+that workspace's data rather than an error, and `catalog.ts`, which lists only
+the configured schema, returns an empty catalog.
 See [Installing Deno and running the helpers](deno.md).
 
 ## Local MCP development

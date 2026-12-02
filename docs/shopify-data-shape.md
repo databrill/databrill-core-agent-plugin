@@ -74,15 +74,17 @@ counts sessions, not orders.
 ## Trap 4: a missing day in SalesDaily means zero sales, not missing data
 
 ShopifyQL returns no row for a day with no sales, so `SalesDaily` is sparse
-while `SessionsDaily` is dense. How sparse it is varies by shop: one shop can
-have a sales row for every day of a range while another is missing several, and
-every absent day has sessions and zero orders.
+while `SessionsDaily` lacks only the days with no traffic. How sparse it is
+varies by shop: one shop can have a sales row for every day of a range while
+another is missing several. A day absent from it has zero orders, and has
+sessions unless it had no traffic.
 
 Consequences:
 
 - **`LEFT JOIN` from sessions to sales**, never `INNER JOIN`, or the zero-sales
   days vanish and every per-day average is inflated.
-- `COALESCE` the sales measures to 0 after the join.
+- `COALESCE` the sales measures to 0 after the join on the days it adds; a
+  row's null `cost_of_goods_sold`, `gross_profit` or ratio stays null.
 - A `COUNT(*)` over `SalesDaily` is not a number of days elapsed.
 
 `conversion_rate` can also disagree with a day's own order count: a day can
@@ -121,8 +123,8 @@ and call the result a daily sales report.
   as returned; do not recompute them from the columns beside them, and never
   average a rate across days — sum the numerator and denominator instead.
 - `cost_of_goods_sold` and everything derived from it are only as good as the
-  merchant's per-variant cost data. A store that keeps none reads **zero**, not
-  null.
+  merchant's per-variant cost data. Where the source supplies no cost,
+  `cost_of_goods_sold` reads **null**, not zero.
 
 ## Trap 7: freshness columns are not interchangeable
 
@@ -132,9 +134,10 @@ Three different conventions live in this schema:
   they cannot be confused with our own bookkeeping. `shopifyUpdatedAt` is
   returned **truncated to the second**, so it is not a watermark and must not be
   used to detect recent changes.
-- `createdAt` / `updatedAt` — **our** row bookkeeping. On most tables `updatedAt`
-  is the whole-set refresh marker, stamped on every row of a successful run
-  whether or not anything changed, with older rows deleted.
+- `createdAt` / `updatedAt` — **our** row bookkeeping. On `Product`,
+  `ProductVariant` and `Location` `updatedAt` is the whole-set refresh marker,
+  stamped on every row of a successful run whether or not anything changed,
+  with older rows deleted.
 - On the two `shopify_reports_v1__*` tables `updatedAt` means something else and
   more useful: **when that day's numbers last changed**, because nothing in that
   family is ever deleted. Reading it tells you which days are still being

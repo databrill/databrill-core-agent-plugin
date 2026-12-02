@@ -41,8 +41,9 @@ estimate, so put terms that convert alike in one category.
 - **`termCategory`**: the name shown on the page, unique per store. It may not
   be the name of a fixed group (below).
 - **`position`**: unique per store, lower first. It orders the page, and when a
-  term matches seeds of several categories, the category with the lowest
-  position takes it. Steps of 10 leave room to insert.
+  term matches seeds of several categories and no `EXACT` seed decides (step 5
+  below), the category with the lowest position takes it. Steps of 10 leave
+  room to insert.
 - **`brand`**: which kind of brand the category's terms name; `NULL` when they
   name none (generic product or need terms).
   - `OWN`: the store owner's own brand or product-line names.
@@ -117,8 +118,8 @@ at one product as two rows.
   - `EXCLUDE`: `NULL`.
 - **`exclusiveWithin`**: makes the pattern's words exclusive to the rule's
   product within a scope. Every other ASIN in the scope is excluded for a term
-  the pattern matches, unless that ASIN has a positive rule of its own covering
-  those words.
+  the pattern matches, unless a positive rule in that ASIN's chain, at the
+  exclusion's depth or deeper, covers those words (step 4 below).
   - `STORE`: every other advertised ASIN of the store.
   - `FAMILY`: every other ASIN of the rule's ASIN's own family, not of the
     families around it.
@@ -130,9 +131,9 @@ at one product as two rows.
 
 The tables declare their keys and the foreign key from a seed's category to the
 category table, and nothing else: no check constraint. A row that breaks a rule
-below is stored without an error, takes no part in the classification, and
-shows on the Search intent tab with its problem. Check every row of a draft
-against this list before writing it.
+below but passes those keys is stored without an error, takes no part in the
+classification, and shows on the Search intent tab with its problem. Check
+every row of a draft against this list before writing it.
 
 A category:
 
@@ -170,7 +171,8 @@ first parts of one before a `:`.
 
 Classification is per (search term, advertised ASIN). A Sponsored Brands
 aggregate row, which names no ASIN, is classified with the first creative ASIN
-of its ad; a row with no ASIN at all uses the `STORE` rules only. One term can
+of its ad; a row with no ASIN at all uses the `STORE` rules, and a `FAMILY` or
+`ASIN` rule with `exclusiveWithin` `STORE` can exclude it. One term can
 get two outcomes on two ASINs, and the page then shows it once in each group,
 with the clicks of its rows on those ASINs.
 

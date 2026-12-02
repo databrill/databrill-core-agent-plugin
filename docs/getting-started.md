@@ -122,7 +122,9 @@ workspace id.
 ### Authentication succeeds but access is denied
 
 The signed-in Databrill user does not have current membership in the requested
-scope. Ask the workspace administrator or Databrill to check membership.
+scope, or, on a user- or organization-scoped URL, none of the workspaces in it
+has a usable database connection. Ask the workspace administrator or Databrill
+to check membership and the workspaces' database connections.
 Changing the URL cannot grant access.
 
 ### Claude says a tool is unavailable

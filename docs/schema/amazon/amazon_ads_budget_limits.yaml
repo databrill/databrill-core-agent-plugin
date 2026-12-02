@@ -1,0 +1,28 @@
+name: "amazon_ads_budget_limits"
+kind: "table"
+access: "read"
+category: "Amazon account and marketplace dimensions"
+description: "Maintained, dated Amazon Sponsored Ads documentation snapshot of the lowest and highest campaign budget per country, product, advertiser type and budget period. Null bounds are unknown, never rejection rules, zero or unlimited. Withdrawn rows invalidate earlier values. Documented limits do not guarantee Ads API acceptance or cover account-specific constraints."
+primaryKey:
+  - "countryCode"
+  - "adProduct"
+  - "advertiserType"
+  - "budgetPeriod"
+columns: |
+  name	type	nullable	description
+  countryCode	TEXT		Country covered by this budget limit, normalized to the repository's country codes. UK is GB and UAE is AE. Retained even when no Amazon retail marketplace ID is mapped.
+  adProduct	TEXT		Sponsored Ads product covered by this budget limit.
+  advertiserType	TEXT		Whether the limit applies to sellers or to Amazon Vendors.
+  budgetPeriod	TEXT		Whether the limit applies to a daily or a lifetime campaign budget.
+  createdAt	TIMESTAMPTZ		When this budget limit row was first persisted.
+  updatedAt	TIMESTAMPTZ		When a persisted value or status last changed. This is the incremental sync watermark; unchanged initialization does not advance it.
+  marketplaceId	TEXT	true	Explicitly mapped Amazon retail marketplace ID, when unambiguous. Null means no ID was mapped; country coverage does not imply a matching SP-API marketplace or account eligibility.
+  currency	TEXT		The country's local currency, in which the source states budget bounds. Bounds are never converted.
+  minimum	DOUBLE PRECISION	true	Documented lowest campaign budget in the row's currency. Null is unknown or unavailable, never zero or unlimited.
+  maximum	DOUBLE PRECISION	true	Documented highest campaign budget in the row's currency. Null is unknown or unavailable, never zero or unlimited. A documented bound does not guarantee Ads API acceptance.
+  sourceUrl	TEXT		Official Amazon documentation URL from which the reviewed source snapshot was retrieved.
+  sourceSha256	TEXT		SHA-256 of the retrieved source artifact. Identifies the snapshot rather than when Amazon verified its values.
+  dateRetrieved	DATE		Calendar date on which the source artifact was retrieved. Retrieval alone does not verify the documented bounds.
+  dateReviewed	DATE		Calendar date of the maintained snapshot review. Initialization and sync do not renew it.
+  status	TEXT		DOCUMENTED records unambiguous published bounds; UNKNOWN records unavailable or ambiguous source information, with null bounds; WITHDRAWN invalidates a previously published row.
+  notes	TEXT	true	Source interpretation, warnings about surprising published values, ambiguity, or the reason a row was withdrawn. Null means no additional note.

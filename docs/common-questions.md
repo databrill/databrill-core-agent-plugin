@@ -115,7 +115,8 @@ Preferred path: `executeSql` against `amzfact_fnsku_ledger_history`, Amazon's
 inventory ledger by fulfilment centre and day — see
 `dbl-metrics-amazon-inventory-history`. The table is sparse: a day an FNSKU sat
 at zero has no row, so fill the calendar and treat a missing row as zero, or
-every stockout disappears. It has no marketplace column; join
+every stockout disappears; a day with no row at all for the merchant is a
+report Amazon returned empty, not a day at zero. It has no marketplace column; join
 `amazon_fulfillment_center` for each centre's country. `amzfact_fnsku_fbaInventory_history` starts
 only when the workspace began recording it, so it cannot answer for an older
 period.

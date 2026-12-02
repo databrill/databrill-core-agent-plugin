@@ -106,7 +106,8 @@ session conversion rate by ASIN or configured product family and period.
 ### `loadSqp`
 
 Returns Search Query Performance periods and top queries, comparing a client's
-impressions, clicks, and purchases with Amazon's market totals. SQP is reported
+impressions, clicks, cart adds and purchases with Amazon's market totals, and
+its share of each. SQP is reported
 by Amazon in week/month buckets, has thresholds, and lags.
 
 ### `loadRank`
@@ -118,8 +119,8 @@ Lower rank is better. Rank availability differs by marketplace.
 ### `loadEconomics`
 
 Returns an advertising economics rollup. True net margin requires price, COGS,
-FBA, referral, and storage inputs supplied with the call; those costs are not
-assumed to exist in the database.
+FBA, referral, and storage inputs supplied with the call; the tool reads none
+of those costs from the database itself.
 
 ### `salesDropDiagnosis`
 
@@ -237,9 +238,9 @@ Prefer these views for human-authored SQL where they fit:
   `amazon_ads_target`
 
 The `brand_ontology_*` views are the exception. They can be **empty** even when
-`brand_config_amazon_asin` and `brand_config_amazon_family` underneath are
-complete, because they require an ontology category/variant layer a workspace
-may not fill in. Read row counts before trusting an empty result, and
+`brand_config_amazon_asin` and `brand_config_amazon_family` are complete,
+because they require an ontology category/variant layer a workspace may not
+fill in. Read row counts before trusting an empty result, and
 see [Product families](product-hierarchy.md).
 
 JSON/document columns preserve source payloads and can be large. Select only the

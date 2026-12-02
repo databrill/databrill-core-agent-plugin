@@ -44,7 +44,8 @@ can be rounded.
 ## Date and store columns per relation
 
 There is no single convention. Snake_case belongs to the `amazon_*` curated views and
-the rollup tables; camelCase belongs to the raw `amzreport_*` / `amzadapi_*` tables.
+the rollup tables; camelCase belongs to the raw `amzadapi_*` tables; the raw `amzreport_*`
+tables use either, so read each one's columns.
 
 | Relation                                                  | Date column                               | Store columns                          |
 | --------------------------------------------------------- | ----------------------------------------- | -------------------------------------- |
@@ -127,14 +128,15 @@ count collapse into one row and real stock disappears.
 `amzadapi_reports_v1__product01__byDay` has 61 columns and a name that sounds
 like the advertising performance table. It is not. For per-ASIN or per-family
 efficiency, call `loadAds` with `groupBy: "asin"` or `"family"`. Query
-`search_asin_placement__byDay` directly only when the question needs campaign,
-ad format, placement, or search term.
+`search_asin_placement__byDay` directly only when the question needs the search
+term; `loadAds` groups by campaign, ad type and placement.
 
 Sponsored Brands can report a key's metrics in two forms in
 `search_asin_placement__byDay`: an aggregate row with an empty
 `advertisedProductId`, and per-ASIN rows that name the ASIN. The key is the
-primary key without `advertisedProductId` (store, day, ad product, campaign, ad group, ad, target
-match type, target, search term, placement). A key can have both forms or either
+primary key without `advertisedProductId` and `advertisedProductSku` (store,
+day, ad product, campaign, ad group, ad, target match type, target, search term,
+placement). A key can have both forms or either
 form alone. Both forms can carry the same metrics, so summing every row counts
 such a key twice; keeping only the aggregate rows, or only the per-ASIN rows,
 loses the keys that have only the other form. Count each key once: its per-ASIN

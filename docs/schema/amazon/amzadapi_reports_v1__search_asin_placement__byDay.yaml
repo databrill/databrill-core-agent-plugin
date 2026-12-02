@@ -16,6 +16,7 @@ primaryKey:
   - "target"
   - "searchTerm"
   - "placementClassification"
+  - "advertisedProductSku"
 columns: |
   name	type
   merchantId	TEXT
