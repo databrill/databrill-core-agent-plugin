@@ -1,0 +1,400 @@
+name: "amzagg_adsPerformance__campaignPlacementHour"
+kind: "table"
+access: "read"
+category: "Amazon Marketing Stream"
+description: "Amazon Marketing Stream ads performance (ads-performance-v1) summed per store, local date, local hour, ad product, campaign and placement classification, in the store's time zone (the marketplace's): rows Amazon delivers in another time zone are moved to the store's date and hour. Deleted rows are left out; metrics whose sum is zero are NULL. placementClassification is an empty string ('') when Amazon sent no placement, so the sums over placementClassification are the campaign's totals. Rows with no ad product or campaign are left out."
+primaryKey:
+  - "merchantId"
+  - "marketplaceId"
+  - "date"
+  - "hour"
+  - "adProduct"
+  - "campaignId"
+  - "placementClassification"
+columns: |
+  name	type	nullable	description
+  merchantId	TEXT		Seller or vendor id of the store the row belongs to.
+  marketplaceId	TEXT		Marketplace id of the store the row belongs to.
+  date	DATE		Local date in the store's time zone (the marketplace's).
+  hour	INTEGER		Local hour (0 to 23) in the store's time zone (the marketplace's).
+  adProduct	TEXT		Amazon Marketing Stream ads-performance-v1 field adProduct.value.
+  campaignId	TEXT		Amazon Marketing Stream ads-performance-v1 field campaign.id.
+  placementClassification	TEXT		Amazon Marketing Stream ads-performance-v1 field placementClassification.value.
+  source	TEXT		Where the row's metrics come from: ms2 for Amazon Marketing Stream v2 (amzms_adsPerformance_v1). sap is reserved for the daily Ads API search-asin-placement report, in the campaign and store day tables only.
+  addToCart	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToCart.
+  addToCartFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicks.
+  addToCartFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksHalo.
+  addToCartFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromClicksPromoted.
+  addToCartFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViews.
+  addToCartFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsHalo.
+  addToCartFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToCartFromViewsPromoted.
+  addToCartHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToCartHalo.
+  addToCartPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToCartPromoted.
+  addToList	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToList.
+  addToListFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicks.
+  addToListFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksHalo.
+  addToListFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToListFromClicksPromoted.
+  addToListFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViews.
+  addToListFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsHalo.
+  addToListFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToListFromViewsPromoted.
+  addToListHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToListHalo.
+  addToListPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToListPromoted.
+  addToWatchlist	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlist.
+  addToWatchlistFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromClicks.
+  addToWatchlistFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.addToWatchlistFromViews.
+  agencyFees	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.agencyFees.
+  alexaSkillEnable	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnable.
+  alexaSkillEnableFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromClicks.
+  alexaSkillEnableFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillEnableFromViews.
+  alexaSkillInvocations	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocations.
+  alexaSkillInvocationsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromClicks.
+  alexaSkillInvocationsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.alexaSkillInvocationsFromViews.
+  amazonAudienceFees	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.amazonAudienceFees.
+  amazonConsoleFees	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.amazonConsoleFees.
+  appstoreFirstOpens	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpens.
+  appstoreFirstOpensFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromClicks.
+  appstoreFirstOpensFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstOpensFromViews.
+  appstoreFirstSessionHours	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHours.
+  appstoreFirstSessionHoursFromClicks	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromClicks.
+  appstoreFirstSessionHoursFromViews	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreFirstSessionHoursFromViews.
+  appstoreOpens	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpens.
+  appstoreOpensFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromClicks.
+  appstoreOpensFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreOpensFromViews.
+  appstoreRepeatOpens	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpens.
+  appstoreRepeatOpensFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromClicks.
+  appstoreRepeatOpensFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatOpensFromViews.
+  appstoreRepeatSessionHours	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHours.
+  appstoreRepeatSessionHoursFromClicks	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromClicks.
+  appstoreRepeatSessionHoursFromViews	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreRepeatSessionHoursFromViews.
+  appstoreUsageHours	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHours.
+  appstoreUsageHoursFromClicks	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromClicks.
+  appstoreUsageHoursFromViews	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.appstoreUsageHoursFromViews.
+  appSubscriptionSignUps	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUps.
+  appSubscriptionSignUpsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromClicks.
+  appSubscriptionSignUpsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.appSubscriptionSignUpsFromViews.
+  brandedSearches	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.brandedSearches.
+  brandedSearchesFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromClicks.
+  brandedSearchesFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.brandedSearchesFromViews.
+  clicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.clicks.
+  combinedPurchases	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchases.
+  combinedPurchasesFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromClicks.
+  combinedPurchasesFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.combinedPurchasesFromViews.
+  combinedSales	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.combinedSales.
+  combinedUnitsSold	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSold.
+  completeListensAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.completeListensAudioAd.
+  customFeeBundle	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.customFeeBundle.
+  demandSideFees	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.demandSideFees.
+  detailPageViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.detailPageViews.
+  detailPageViewsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicks.
+  detailPageViewsFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksHalo.
+  detailPageViewsFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromClicksPromoted.
+  detailPageViewsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViews.
+  detailPageViewsFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsHalo.
+  detailPageViewsFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsFromViewsPromoted.
+  detailPageViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsHalo.
+  detailPageViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.detailPageViewsPromoted.
+  downloadedVideoPlays	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlays.
+  downloadedVideoPlaysFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromClicks.
+  downloadedVideoPlaysFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.downloadedVideoPlaysFromViews.
+  firstQuartileAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileAudioAd.
+  freeTrialAppSubscriptionSignUps	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUps.
+  freeTrialAppSubscriptionSignUpsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromClicks.
+  freeTrialAppSubscriptionSignUpsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.freeTrialAppSubscriptionSignUpsFromViews.
+  freeTrialSubscriptionSignUps	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUps.
+  freeTrialSubscriptionSignUpsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromClicks.
+  freeTrialSubscriptionSignUpsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.freeTrialSubscriptionSignUpsFromViews.
+  grossClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.grossClicks.
+  impressions	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.impressions.
+  interactiveImpressions	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.interactiveImpressions.
+  invalidClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.invalidClicks.
+  invalidImpressions	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.invalidImpressions.
+  longTermSales	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSales.
+  longTermSalesNewToBrandAddToCart	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandAddToCart.
+  longTermSalesNewToBrandBrandedSearches	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandBrandedSearches.
+  longTermSalesNewToBrandDetailPageViews	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandDetailPageViews.
+  longTermSalesNewToBrandRepeatPurchases	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandRepeatPurchases.
+  mainImdbAdClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdClicks.
+  mainImdbAdImpressions	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.mainImdbAdImpressions.
+  managedServiceFees	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.managedServiceFees.
+  measurableImpressions	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.measurableImpressions.
+  midpointAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.midpointAudioAd.
+  multiTouchPurchases	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchases.
+  multiTouchPurchasesFromClicks	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicks.
+  multiTouchPurchasesFromClicksHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksHalo.
+  multiTouchPurchasesFromClicksPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromClicksPromoted.
+  multiTouchPurchasesFromViews	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViews.
+  multiTouchPurchasesFromViewsHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsHalo.
+  multiTouchPurchasesFromViewsPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesFromViewsPromoted.
+  multiTouchPurchasesHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesHalo.
+  multiTouchPurchasesPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchPurchasesPromoted.
+  multiTouchSales	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSales.
+  multiTouchSalesFromClicks	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicks.
+  multiTouchSalesFromClicksPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksPromoted.
+  multiTouchSalesHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesHalo.
+  multiTouchSalesPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesPromoted.
+  multiTouchUnitsSold	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSold.
+  multiTouchUnitsSoldFromClicks	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicks.
+  multiTouchUnitsSoldFromClicksPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksPromoted.
+  multiTouchUnitsSoldHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldHalo.
+  multiTouchUnitsSoldPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldPromoted.
+  mutesAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.mutesAudioAd.
+  newToBrandDetailPageViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViews.
+  newToBrandDetailPageViewsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicks.
+  newToBrandDetailPageViewsFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksPromoted.
+  newToBrandDetailPageViewsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViews.
+  newToBrandDetailPageViewsFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsPromoted.
+  newToBrandDetailPageViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsPromoted.
+  newToBrandPurchases	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchases.
+  newToBrandPurchasesFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicks.
+  newToBrandPurchasesFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksHalo.
+  newToBrandPurchasesFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromClicksPromoted.
+  newToBrandPurchasesFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViews.
+  newToBrandPurchasesFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsHalo.
+  newToBrandPurchasesFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesFromViewsPromoted.
+  newToBrandPurchasesHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesHalo.
+  newToBrandPurchasesPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandPurchasesPromoted.
+  newToBrandSales	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSales.
+  newToBrandSalesHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesHalo.
+  newToBrandSalesPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesPromoted.
+  newToBrandUnitsSold	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSold.
+  newToBrandUnitsSoldHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldHalo.
+  newToBrandUnitsSoldPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldPromoted.
+  notificationClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.notificationClicks.
+  notificationOpens	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.notificationOpens.
+  offAmazonAddToShoppingCart	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCart.
+  offAmazonAddToShoppingCartFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromClicks.
+  offAmazonAddToShoppingCartFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartFromViews.
+  offAmazonAddToShoppingCartValueSum	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonAddToShoppingCartValueSum.
+  offAmazonApplications	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplications.
+  offAmazonApplicationsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromClicks.
+  offAmazonApplicationsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsFromViews.
+  offAmazonApplicationsValueSum	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonApplicationsValueSum.
+  offAmazonCheckouts	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckouts.
+  offAmazonCheckoutsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromClicks.
+  offAmazonCheckoutsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsFromViews.
+  offAmazonCheckoutsValueSum	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonCheckoutsValueSum.
+  offAmazonContacts	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContacts.
+  offAmazonContactsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromClicks.
+  offAmazonContactsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsFromViews.
+  offAmazonContactsValueSum	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonContactsValueSum.
+  offAmazonConversions	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversions.
+  offAmazonConversionsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromClicks.
+  offAmazonConversionsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonConversionsFromViews.
+  offAmazonInstalls	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstalls.
+  offAmazonInstallsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromClicks.
+  offAmazonInstallsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsFromViews.
+  offAmazonInstallsValueSum	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonInstallsValueSum.
+  offAmazonLeads	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeads.
+  offAmazonLeadsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromClicks.
+  offAmazonLeadsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsFromViews.
+  offAmazonLeadsValueSum	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonLeadsValueSum.
+  offAmazonOther	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOther.
+  offAmazonOtherFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromClicks.
+  offAmazonOtherFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherFromViews.
+  offAmazonOtherValueSum	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonOtherValueSum.
+  offAmazonPageViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViews.
+  offAmazonPageViewsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromClicks.
+  offAmazonPageViewsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsFromViews.
+  offAmazonPageViewsValueSum	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPageViewsValueSum.
+  offAmazonPurchases	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchases.
+  offAmazonPurchasesFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromClicks.
+  offAmazonPurchasesFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonPurchasesFromViews.
+  offAmazonSales	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSales.
+  offAmazonSearches	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearches.
+  offAmazonSearchesFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromClicks.
+  offAmazonSearchesFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesFromViews.
+  offAmazonSearchesValueSum	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSearchesValueSum.
+  offAmazonSignUps	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUps.
+  offAmazonSignUpsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromClicks.
+  offAmazonSignUpsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsFromViews.
+  offAmazonSignUpsValueSum	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSignUpsValueSum.
+  offAmazonSubscribe	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribe.
+  offAmazonSubscribeFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromClicks.
+  offAmazonSubscribeFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeFromViews.
+  offAmazonSubscribeValueSum	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSubscribeValueSum.
+  offAmazonUnitsSold	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSold.
+  omnichannelMetricFees	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.omnichannelMetricFees.
+  paidAppSubscriptionSignUps	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUps.
+  paidAppSubscriptionSignUpsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromClicks.
+  paidAppSubscriptionSignUpsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.paidAppSubscriptionSignUpsFromViews.
+  paidSubscriptionSignUps	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUps.
+  paidSubscriptionSignUpsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromClicks.
+  paidSubscriptionSignUpsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.paidSubscriptionSignUpsFromViews.
+  pausesAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.pausesAudioAd.
+  productReviewPageVisits	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisits.
+  productReviewPageVisitsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicks.
+  productReviewPageVisitsFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksHalo.
+  productReviewPageVisitsFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromClicksPromoted.
+  productReviewPageVisitsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViews.
+  productReviewPageVisitsFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsHalo.
+  productReviewPageVisitsFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsFromViewsPromoted.
+  productReviewPageVisitsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsHalo.
+  productReviewPageVisitsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.productReviewPageVisitsPromoted.
+  purchases	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.purchases.
+  purchasesFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicks.
+  resumesAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.resumesAudioAd.
+  rewindsAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.rewindsAudioAd.
+  skipsAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.skipsAudioAd.
+  startsAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.startsAudioAd.
+  thirdPartyFees	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFees.
+  thirdPartyFeesCm360	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360.
+  thirdPartyFeesCm360Absorbed	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCm360Absorbed.
+  thirdPartyFeesComscore	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscore.
+  thirdPartyFeesComscoreAbsorbed	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesComscoreAbsorbed.
+  thirdPartyFeesCpm1	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1.
+  thirdPartyFeesCpm1Absorbed	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm1Absorbed.
+  thirdPartyFeesCpm2	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2.
+  thirdPartyFeesCpm2Absorbed	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm2Absorbed.
+  thirdPartyFeesCpm3	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3.
+  thirdPartyFeesCpm3Absorbed	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesCpm3Absorbed.
+  thirdPartyFeesDoubleVerify	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerify.
+  thirdPartyFeesDoubleVerifyAbsorbed	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesDoubleVerifyAbsorbed.
+  thirdPartyFeesIas	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIas.
+  thirdPartyFeesIasAbsorbed	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyFeesIasAbsorbed.
+  thirdPartyPrebidFees	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFees.
+  thirdPartyPrebidFeesDoubleVerify	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesDoubleVerify.
+  thirdPartyPrebidFeesIas	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesIas.
+  thirdPartyPrebidFeesNewsGuard	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesNewsGuard.
+  thirdPartyPrebidFeesOracleDataCloud	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesOracleDataCloud.
+  thirdPartyPrebidFeesPeer39	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPeer39.
+  thirdPartyPrebidFeesPixalate	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesPixalate.
+  thirdPartyPrebidFeesScope3	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdPartyPrebidFeesScope3.
+  thirdQuartileAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileAudioAd.
+  unmutesAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.unmutesAudioAd.
+  sales	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.sales.
+  salesFromClicksPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksPromoted.
+  salesPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.salesPromoted.
+  5secondViewsVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.5secondViewsVideoAd.
+  brandStorePageViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViews.
+  brandStorePageViewsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromClicks.
+  brandStorePageViewsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.brandStorePageViewsFromViews.
+  combinedSalesFromClicks	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.combinedSalesFromClicks.
+  combinedUnitsSoldFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.combinedUnitsSoldFromClicks.
+  completeViewsVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.completeViewsVideoAd.
+  estimatedKindleUnlimitedRoyalties	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyalties.
+  estimatedKindleUnlimitedRoyaltiesFromClicks	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicks.
+  estimatedKindleUnlimitedRoyaltiesFromClicksHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksHalo.
+  estimatedKindleUnlimitedRoyaltiesFromClicksPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromClicksPromoted.
+  estimatedKindleUnlimitedRoyaltiesFromViews	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViews.
+  estimatedKindleUnlimitedRoyaltiesFromViewsHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsHalo.
+  estimatedKindleUnlimitedRoyaltiesFromViewsPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesFromViewsPromoted.
+  estimatedKindleUnlimitedRoyaltiesHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesHalo.
+  estimatedKindleUnlimitedRoyaltiesPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.estimatedKindleUnlimitedRoyaltiesPromoted.
+  firstQuartileVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.firstQuartileVideoAd.
+  impressionsAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.impressionsAudioAd.
+  impressionsVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.impressionsVideoAd.
+  kindleEditionNormalizedPagesRead	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesRead.
+  kindleEditionNormalizedPagesReadFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicks.
+  kindleEditionNormalizedPagesReadFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksHalo.
+  kindleEditionNormalizedPagesReadFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromClicksPromoted.
+  kindleEditionNormalizedPagesReadFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViews.
+  kindleEditionNormalizedPagesReadFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsHalo.
+  kindleEditionNormalizedPagesReadFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadFromViewsPromoted.
+  kindleEditionNormalizedPagesReadHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadHalo.
+  kindleEditionNormalizedPagesReadPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleEditionNormalizedPagesReadPromoted.
+  kindleUnlimitedQualifiedBorrows	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrows.
+  kindleUnlimitedQualifiedBorrowsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicks.
+  kindleUnlimitedQualifiedBorrowsFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksHalo.
+  kindleUnlimitedQualifiedBorrowsFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromClicksPromoted.
+  kindleUnlimitedQualifiedBorrowsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViews.
+  kindleUnlimitedQualifiedBorrowsFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsHalo.
+  kindleUnlimitedQualifiedBorrowsFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsFromViewsPromoted.
+  kindleUnlimitedQualifiedBorrowsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsHalo.
+  kindleUnlimitedQualifiedBorrowsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.kindleUnlimitedQualifiedBorrowsPromoted.
+  midpointVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.midpointVideoAd.
+  multiTouchSalesFromClicksHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromClicksHalo.
+  multiTouchSalesFromViews	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViews.
+  multiTouchSalesFromViewsHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsHalo.
+  multiTouchSalesFromViewsPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchSalesFromViewsPromoted.
+  multiTouchUnitsSoldFromClicksHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromClicksHalo.
+  multiTouchUnitsSoldFromViews	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViews.
+  multiTouchUnitsSoldFromViewsHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsHalo.
+  multiTouchUnitsSoldFromViewsPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.multiTouchUnitsSoldFromViewsPromoted.
+  mutesVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.mutesVideoAd.
+  newToBrandAddToCart	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCart.
+  newToBrandAddToCartFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicks.
+  newToBrandAddToCartFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksHalo.
+  newToBrandAddToCartFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromClicksPromoted.
+  newToBrandAddToCartFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViews.
+  newToBrandAddToCartFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsHalo.
+  newToBrandAddToCartFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartFromViewsPromoted.
+  newToBrandAddToCartHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartHalo.
+  newToBrandAddToCartPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandAddToCartPromoted.
+  newToBrandDetailPageViewsFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromClicksHalo.
+  newToBrandDetailPageViewsFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsFromViewsHalo.
+  newToBrandDetailPageViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandDetailPageViewsHalo.
+  newToBrandSalesFromClicks	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicks.
+  newToBrandSalesFromClicksHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksHalo.
+  newToBrandSalesFromClicksPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromClicksPromoted.
+  newToBrandSalesFromViews	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViews.
+  newToBrandSalesFromViewsHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsHalo.
+  newToBrandSalesFromViewsPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandSalesFromViewsPromoted.
+  newToBrandUnitsSoldFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicks.
+  newToBrandUnitsSoldFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksHalo.
+  newToBrandUnitsSoldFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromClicksPromoted.
+  newToBrandUnitsSoldFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViews.
+  newToBrandUnitsSoldFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsHalo.
+  newToBrandUnitsSoldFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.newToBrandUnitsSoldFromViewsPromoted.
+  offAmazonSalesFromClicks	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromClicks.
+  offAmazonSalesFromViews	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonSalesFromViews.
+  offAmazonUnitsSoldFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromClicks.
+  offAmazonUnitsSoldFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.offAmazonUnitsSoldFromViews.
+  pausesVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.pausesVideoAd.
+  playsAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.playsAudioAd.
+  progressAudioAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.progressAudioAd.
+  purchasesFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksHalo.
+  purchasesFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromClicksPromoted.
+  purchasesFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViews.
+  purchasesFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsHalo.
+  purchasesFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.purchasesFromViewsPromoted.
+  purchasesHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.purchasesHalo.
+  purchasesPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.purchasesPromoted.
+  rentals	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.rentals.
+  rentalsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromClicks.
+  rentalsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.rentalsFromViews.
+  replaysVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.replaysVideoAd.
+  resumesVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.resumesVideoAd.
+  rewardCost	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.rewardCost.
+  rewardGrants	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.rewardGrants.
+  salesFromClicks	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicks.
+  salesFromClicksHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.salesFromClicksHalo.
+  salesFromViews	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.salesFromViews.
+  salesFromViewsHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsHalo.
+  salesFromViewsPromoted	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.salesFromViewsPromoted.
+  salesHalo	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.salesHalo.
+  skipsBackVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.skipsBackVideoAd.
+  skipsForwardVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.skipsForwardVideoAd.
+  startsVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.startsVideoAd.
+  subscribeAndSaveSubscriptions	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptions.
+  subscribeAndSaveSubscriptionsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicks.
+  subscribeAndSaveSubscriptionsFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksHalo.
+  subscribeAndSaveSubscriptionsFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromClicksPromoted.
+  subscribeAndSaveSubscriptionsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViews.
+  subscribeAndSaveSubscriptionsFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsHalo.
+  subscribeAndSaveSubscriptionsFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsFromViewsPromoted.
+  subscribeAndSaveSubscriptionsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsHalo.
+  subscribeAndSaveSubscriptionsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.subscribeAndSaveSubscriptionsPromoted.
+  subscriptionSignUps	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUps.
+  subscriptionSignUpsFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromClicks.
+  subscriptionSignUpsFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.subscriptionSignUpsFromViews.
+  supplyCost	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.supplyCost.
+  thirdQuartileVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.thirdQuartileVideoAd.
+  totalCost	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.totalCost.
+  totalFees	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.totalFees.
+  trailerPlays	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.trailerPlays.
+  trailerPlaysFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromClicks.
+  trailerPlaysFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.trailerPlaysFromViews.
+  unitsSold	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.unitsSold.
+  unitsSoldFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicks.
+  unitsSoldFromClicksHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksHalo.
+  unitsSoldFromClicksPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromClicksPromoted.
+  unitsSoldFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViews.
+  unitsSoldFromViewsHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsHalo.
+  unitsSoldFromViewsPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldFromViewsPromoted.
+  unitsSoldHalo	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldHalo.
+  unitsSoldPromoted	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.unitsSoldPromoted.
+  unmutesVideoAd	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.unmutesVideoAd.
+  videoStreamPlays	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlays.
+  videoStreamPlaysFromClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromClicks.
+  videoStreamPlaysFromViews	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.videoStreamPlaysFromViews.
+  viewableImpressions	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.viewableImpressions.

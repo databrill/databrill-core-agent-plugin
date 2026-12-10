@@ -43,8 +43,8 @@ can be rounded.
 
 ## Date and store columns per relation
 
-There is no single convention. Snake_case belongs to the `amazon_*` curated views and
-the rollup tables; camelCase belongs to the raw `amzadapi_*` tables; the raw `amzreport_*`
+There is no single convention. Snake_case belongs to the `amazon_*` curated views;
+camelCase belongs to the raw `amzadapi_*` tables and the `amzagg_*` rollup tables; the raw `amzreport_*`
 tables use either, so read each one's columns.
 
 | Relation                                                  | Date column                               | Store columns                          |

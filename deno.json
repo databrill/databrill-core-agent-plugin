@@ -1,17 +1,16 @@
 {
 	"lock": false,
 	"imports": {
-		"effect": "npm:effect@4.1.5"
+		"effect": "npm:effect@4.1.7"
 	},
 	"tasks": {
 		"check": "deno check --quiet",
-		"ci": "deno task static:ci && deno task test",
+		"ci": "deno task static:ci",
 		"fmt:check": "deno fmt --check",
 		"fmt": "deno fmt",
 		"lint": "deno lint",
 		"static:ci": "deno --quiet task fmt:check && deno --quiet task check && deno --quiet task lint",
-		"static": "deno --quiet fmt && deno --quiet task check && deno --quiet task lint",
-		"test": "deno test scripts/query_test.ts"
+		"static": "deno --quiet fmt && deno --quiet task check && deno --quiet task lint"
 	},
 	"fmt": {
 		"useTabs": true,

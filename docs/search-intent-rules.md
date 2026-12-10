@@ -35,8 +35,8 @@ reads as `Mug:Travel`.
 ## Categories: `brand_config_amazon_search_term_category`
 
 One row per category of the store. A category is a group of search terms on the
-page, and the terms of one category share one conversion prior in the page's
-estimate, so put terms that convert alike in one category.
+page, and the terms of one category share one conversion prior per ad type and
+placement in the page's estimate, so put terms that convert alike in one category.
 
 - **`termCategory`**: the name shown on the page, unique per store. It may not
   be the name of a fixed group (below).
@@ -199,7 +199,7 @@ For one term and one advertised ASIN, in this order:
    rule's ASIN's family when this ASIN is in that family, and not at all
    otherwise.
 4. **Lift what is covered.** An exclusion stands unless a positive match in
-   this ASIN's chain (a `SEED` or a `MODIFIER` with positive relevance) at the
+   this ASIN's chain (a `SEED` or a `MODIFIER`, with relevance above 0) at the
    same or a deeper depth covers every position the exclusion used. An `EXACT`
    positive covers every position. An `EXACT` `EXCLUDE` is lifted only by an
    `EXACT` `SEED` at the same or a deeper depth. If any exclusion stands, the

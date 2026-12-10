@@ -108,7 +108,8 @@ session conversion rate by ASIN or configured product family and period.
 Returns Search Query Performance periods and top queries, comparing a client's
 impressions, clicks, cart adds and purchases with Amazon's market totals, and
 its share of each. SQP is reported
-by Amazon in week/month buckets, has thresholds, and lags.
+by Amazon in week, month and quarter buckets, of which `loadSqp` takes week or
+month. SQP has thresholds and lags.
 
 ### `loadRank`
 
@@ -183,6 +184,16 @@ contain:
 - returns, reimbursements, removals, storage fees, coupons, and promotions;
 - settlement, ledger, transaction, posting, and projected-profit data;
 - advertising campaign/entity exports and Amazon Marketing Stream events;
+- hourly advertising performance from Amazon Marketing Stream
+  (`amzms_adsPerformance_v1`: every metric and dimension Amazon delivers, by the
+  row's local date and hour, the most recent 90 days) and its rollups: daily
+  detail (`amzagg_adsPerformance__detailDay`), campaign and placement by hour
+  and by day (`amzagg_adsPerformance__campaignPlacementHour`,
+  `amzagg_adsPerformance__campaignPlacementDay`), store by hour and by day
+  (`amzagg_adsPerformance__storeHour`, `amzagg_adsPerformance__storeDay`), ad
+  group and product by day (`amzagg_adsPerformance__adGroupProductDay`) and
+  target by day (`amzagg_adsPerformance__targetDay`), for stores where
+  Databrill has turned it on;
 - FBA stock levels at the FNSKU grain (`amzfact_fnsku_fbaInventory_latest`,
   with `amzfact_sku_identity` for the seller-SKU mapping) — the only correct
   source for a units total, per marketplace;

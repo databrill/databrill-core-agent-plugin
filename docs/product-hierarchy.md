@@ -58,7 +58,7 @@ ORDER BY sales DESC
 Use `a."family"` alone when you only need the key; join
 `brand_config_amazon_family` when you want its label or category. Where
 `countryToFamily` is populated, prefer
-`COALESCE(a."countryToFamily"->>$country, a."family")`.
+`COALESCE(a."countryToFamily"->>'<country code>', a."family")`.
 
 ## The `brand_ontology_*` views can be empty — that is not "no family data"
 
