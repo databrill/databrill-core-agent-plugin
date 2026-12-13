@@ -55,7 +55,8 @@ tables use either, so read each one's columns.
 | `amzadapi_reports_v1__search_asin_placement__byDay`       | `date`                                    | `merchantId`, `marketplaceId`          |
 | `amzadapi_reports_v1__product01__byDay`                   | `date`                                    | `merchantId`, `marketplaceId`          |
 | `amzreport_SEARCH_QUERY_PERFORMANCE`                      | `dateFirst` / `dateLast` (no single date) | `merchantId`, `marketplaceId`          |
-| `amazon_sales_rank__{cc}`                                 | `time` (timestamptz)                      | none — one table per marketplace       |
+| `amazon_sales_rank__{cc}`                                 | `time` / `lastSeenAt`, a run's two ends   | none — one table per marketplace       |
+| `amazon_sales_rank_latest`                                | `time` (timestamptz)                      | `marketplaceId`                        |
 | `brand_config_amazon_asin` / `brand_config_amazon_family` | none                                      | none — catalogue config, not per store |
 
 Product keys vary too: `asin` in the rank relations, `child_asin` /
@@ -74,15 +75,26 @@ documents. Use the view unless you need a field it drops.
 ## Sales-rank tables are partitioned; query the parent
 
 `amazon_sales_rank__us__2026_08` is a real partition of
-`amazon_sales_rank__us`, not a separate monthly extract. Query the parent with a
-bounded filter on `"time"` and let partition pruning do the work — no
-`UNION ALL` across months, and no need to enumerate which months exist:
+`amazon_sales_rank__us`, not a separate monthly extract. Query the parent and let
+partition pruning do the work — no `UNION ALL` across months, and no need to
+enumerate which months exist.
+
+A row is one run of an unchanged rank of an ASIN in a category: `time` is the
+first fetch that returned the rank (and the partition key), `lastSeenAt` the
+last. A run that began before the window is in an earlier month's partition and
+still covers days in the window, so select the runs that overlap the window by
+both ends, not by `time` alone:
 
 ```sql
-SELECT "asin", "category", "time", "rank"
+SELECT "asin", "categoryId", "categoryType", "rank", "time", "lastSeenAt"
 FROM "amazon_sales_rank__us"
-WHERE "time" >= $1 AND "time" < $2 AND "asin" = ANY($3)
+WHERE "time" < $2 AND "lastSeenAt" >= $1 AND "asin" = ANY($3)
 ```
+
+`categoryType` is 0 for a department and 1 for a subcategory. For the current
+rank, read `amazon_sales_rank_latest` instead: one row per `marketplaceId`,
+`asin`, `categoryId` and `categoryType`. The `dbl-metrics-rank` skill gives
+the daily rank query.
 
 ## Search Query Performance needs its whole key prefix
 

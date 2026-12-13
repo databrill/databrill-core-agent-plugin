@@ -2,7 +2,7 @@ name: "amzspstream_ANY_OFFER_CHANGED_latest"
 kind: "table"
 access: "read"
 category: "Amazon notifications"
-description: "The newest Amazon ANY_OFFER_CHANGED notification per merchant, marketplace and ASIN, split into columns: the offers, each element of the notification's Summary, and extras for every key without a column. A notification replaces the row only when its timeOfOfferChange is later, so one delivered late never overwrites a newer state. Every notification is kept in amzspstream_ANY_OFFER_CHANGED."
+description: "The newest Amazon ANY_OFFER_CHANGED notification per merchant, marketplace and ASIN, split into columns: the offers, each element of the notification's Summary except SalesRankings, and extras for every key without a column. A notification replaces the row only when its timeOfOfferChange is later, so one delivered late never overwrites a newer state. Every notification is kept verbatim in amzspstream_ANY_OFFER_CHANGED; Best Sellers Ranks come from the Catalog Items fetch, in amazon_sales_rank_latest."
 primaryKey:
   - "merchantId"
   - "marketplaceId"
@@ -25,6 +25,5 @@ columns: |
   lowestPrices	JSONB	true	Summary.LowestPrices as Amazon sent it (an array of Condition, FulfillmentChannel, LandedPrice, ListingPrice and Shipping); null when the notification has none or one of another structure (then it is in extras)
   numberOfOffers	JSONB	true	Summary.NumberOfOffers as Amazon sent it (an array of Condition, FulfillmentChannel and OfferCount); null when the notification has none or one of another structure (then it is in extras)
   numberOfBuyBoxEligibleOffers	JSONB	true	Summary.NumberOfBuyBoxEligibleOffers as Amazon sent it (an array of Condition, FulfillmentChannel and OfferCount); null when the notification has none or one of another structure (then it is in extras)
-  salesRankings	JSONB	true	Summary.SalesRankings as Amazon sent it (an array of ProductCategoryId and Rank); null when the notification has none or one of another structure (then it is in extras)
   competitivePriceThreshold	JSONB	true	Summary.CompetitivePriceThreshold as Amazon sent it ({Amount, CurrencyCode}); null when the notification has none or one of another structure (then it is in extras)
-  extras	JSONB		Every key of the notification payload that has no column, at its place in the payload (top level, under Summary or under OfferChangeTrigger), and any value that did not fit its column, so the columns and extras together hold the whole payload. An empty object when every key has a column.
+  extras	JSONB		Every key of the notification payload that has no column, at its place in the payload (top level, under Summary or under OfferChangeTrigger), and any value that did not fit its column, so the columns and extras together hold the whole payload, except Summary.SalesRankings, which is not kept here (the archive amzspstream_ANY_OFFER_CHANGED holds it). An empty object when every key has a column.

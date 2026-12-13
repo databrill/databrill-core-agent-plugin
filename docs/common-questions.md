@@ -84,8 +84,9 @@ across our ASIN rows, and Amazon's per-search click rate is not a click-through 
 Question: Is organic rank improving?
 
 Preferred path: `loadRank` scoped to the ASIN and marketplace. Lower numeric BSR
-is better. Compare like categories: `categoryKind` says whether a row is a
-subcategory or a department rank, and a product has ranks in several categories.
+is better. Compare like categories: `categoryKind`, from the category type
+stored with each rank, says whether a row is a subcategory or a department rank,
+and a product has ranks in several categories.
 
 ## Inventory
 

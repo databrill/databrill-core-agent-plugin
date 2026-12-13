@@ -14,8 +14,9 @@ data in Claude Code or Cowork. It combines:
 - a generated reference for the declared tables and views, one index per
   channel group.
 
-The per-marketplace `amazon_sales_rank__<code>` tables are built from a template
-and are absent from the generated index. See the
+The per-marketplace `amazon_sales_rank__<code>` rank history tables are built
+from a template and are absent from the generated index; the newest ranks,
+`amazon_sales_rank_latest`, are in it. See the
 [declared schema guidance](docs/schema/README.md) for its scope and workspace
 inspection advice.
 

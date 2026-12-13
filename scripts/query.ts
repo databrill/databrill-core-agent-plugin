@@ -1,5 +1,5 @@
 import { Result } from "effect";
-import postgres from "npm:postgres@3.4.8";
+import postgres from "npm:postgres@3.4.11";
 import { runEffectPromise } from "./lib/effectCompat.ts";
 import { parseWsidArgument } from "./lib/parseWsidArgument.ts";
 import { resolveConnection } from "./lib/resolveConnection.ts";

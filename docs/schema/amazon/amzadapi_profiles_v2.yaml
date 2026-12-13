@@ -1,0 +1,24 @@
+name: "amzadapi_profiles_v2"
+kind: "table"
+access: "read"
+category: "Amazon Ads API"
+description: "One row per Amazon store of the workspace that has had an Amazon Ads profile, holding the profile Databrill's Ads data retrieval uses for that store. A store that no longer has one keeps its row with deletedAt set; readers filter deletedAt IS NULL. merchantId and marketplaceId identify the store as in amazon_store."
+primaryKey:
+  - "merchantId"
+  - "marketplaceId"
+columns: |
+  name	type	nullable	description
+  merchantId	TEXT		The Amazon store's merchant id, the same value `amazon_store.merchantId` carries for that store
+  marketplaceId	TEXT		Amazon marketplace ID of the store, the same value `amazon_store.marketplaceId` carries
+  createdAt	TIMESTAMPTZ		When this row was first written
+  updatedAt	TIMESTAMPTZ		When this row last changed, including when `deletedAt` was set or cleared
+  deletedAt	TIMESTAMPTZ	true	When the store stopped having a profile; null while it has one. Filter `deletedAt IS NULL` for the current profiles
+  profileId	TEXT		The Amazon Ads profile id, as amzadapi_billing_v3__invoice.profileId carries it
+  countryCode	TEXT		Two-letter country code of the profile (e.g., US, DE)
+  type	TEXT		Profile type as Amazon reports it (e.g., seller, vendor)
+  currencyCode	TEXT	true	Three-letter currency code of the profile (e.g., USD, EUR)
+  timezone	TEXT	true	Timezone of the profile (e.g., America/Los_Angeles)
+  name	TEXT	true	Display name of the profile as Amazon reports it
+  subType	TEXT	true	Profile subtype as Amazon reports it, null when Amazon gives none
+  dailyBudget	DOUBLE PRECISION	true	Daily budget limit Amazon reports for this profile (null if not set)
+  validPaymentMethod	BOOLEAN	true	Whether Amazon reports a valid payment method configured for this profile

@@ -116,7 +116,9 @@ rankings, so the count of the family's ranked products collapses.
 
 Counting rows per period is cheap and catches what averages hide:
 
-- distinct ASINs with rank rows per week in `amazon_sales_rank__{cc}`;
+- distinct ASINs with a rank run overlapping each week in
+  `amazon_sales_rank__{cc}` (`time` before the week's end, `lastSeenAt` on or
+  after its start);
 - distinct ASINs with sessions per week in `amazon_sales_and_traffic`;
 - distinct ASINs with ad impressions per week.
 

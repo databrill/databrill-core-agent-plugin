@@ -1,0 +1,18 @@
+name: "amazon_sales_rank_latest"
+kind: "table"
+access: "read"
+category: "Amazon catalog"
+description: "The newest Amazon Best Sellers Rank per marketplace, ASIN and category, written by the Catalog Items fetch only. Each category keeps its own observation time, so a category the newest fetch of an ASIN left out keeps its last rank and an older time. The history, one row per run of an unchanged rank, is in the amazon_sales_rank__<code> tables, one per marketplace."
+primaryKey:
+  - "marketplaceId"
+  - "asin"
+  - "categoryId"
+  - "categoryType"
+columns: |
+  name	type	description
+  marketplaceId	TEXT	Amazon marketplace id the rank was fetched for
+  asin	TEXT	ASIN the rank is for
+  categoryId	TEXT	Category the rank is in: for a subcategory the browse-node id Amazon sends as classificationId, for a department Amazon's websiteDisplayGroup without its _display_on_website suffix
+  categoryType	SMALLINT	Kind of category: 0 a department (Amazon's displayGroupRanks), 1 a subcategory (Amazon's classificationRanks)
+  time	TIMESTAMPTZ	Fetch time of the newest Catalog Items fetch that returned a rank for this ASIN and category, including one that confirmed an unchanged rank. Only a later fetch replaces the row; a category that fetch leaves out keeps its older time.
+  rank	INTEGER	Best Sellers Rank of the ASIN in the category at that fetch; 1 is the best seller

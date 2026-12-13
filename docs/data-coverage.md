@@ -113,9 +113,16 @@ month. SQP has thresholds and lags.
 
 ### `loadRank`
 
-Returns Best Sellers Rank by ASIN, category and day: the latest snapshot of each
-marketplace-local day, with each row marked as a subcategory or department rank.
-Lower rank is better. Rank availability differs by marketplace.
+Returns Best Sellers Rank by ASIN, category and marketplace-local day: the rank
+of the run of unchanged ranks that covers the day, with that run's first and
+last fetch times (`firstSeenAt`, `lastSeenAt`), each row marked as a
+subcategory or department rank. A day after a run was last seen has no row until
+the next fetch. Lower rank is better. Ranks come only from Amazon's Catalog Items
+API, which Databrill asks up to twice a day for an ASIN that sold recently and
+less often the longer ago it last sold; Amazon's offer-change notifications also
+carry ranks, but they arrive whenever the offers change and lag the Catalog
+Items ranks by several hours, so they are not used. Rank availability differs by
+marketplace.
 
 ### `loadEconomics`
 
@@ -227,8 +234,9 @@ warehouse rather than a separate pool.
 
 The [declared schema](schema/README.md) is a generated reference for the
 declared tables and views, with one index per channel group. The per-marketplace
-`amazon_sales_rank__<code>` tables are built from a template and are absent from
-the generated index.
+`amazon_sales_rank__<code>` rank history tables are built from a template and
+are absent from the generated index; `amazon_sales_rank_latest`, the newest rank
+per marketplace, ASIN and category, is in it.
 
 A particular workspace may lack a relation, have an empty relation, or have
 stale data because the corresponding pipeline is not configured. Inspect the

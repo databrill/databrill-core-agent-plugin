@@ -4,11 +4,11 @@ Every table and view Databrill declares for a client workspace, one file per tab
 
 Generated from the schema definitions in the Databrill monorepo. Do not edit anything in this folder by hand: rerun `cd services && deno task generate:agent-schema-docs` instead.
 
-Tenant schema version: `0.1.21`
+Tenant schema version: `0.1.22`
 
 ## Groups
 
-- `amazon/` — 119 tables, 9 views
+- `amazon/` — 121 tables, 9 views
 - `walmart/` — 4 tables, 0 views
 - `shopify/` — 12 tables, 0 views
 - `tfl/` — 12 tables, 0 views
@@ -36,6 +36,6 @@ A workspace that sells on one channel needs one group. `common` holds what is no
 
 - A table being declared here is not proof that a particular workspace has it populated or current. Databrill creates a client's tables as its pipelines first write to them.
 - A workspace may also hold rollups and working tables that are not declared here.
-- `amazon_sales_rank__<code>` tables exist one per marketplace, built from a template, so they are not declared table by table.
+- `amazon_sales_rank__<code>` tables hold the Best Sellers Rank history, one table per marketplace built from a template, so they are not declared table by table. A row is one run of an unchanged rank of an ASIN in a category, with the columns `time` (the first fetch that returned the rank), `lastSeenAt` (the last such fetch), `asin`, `categoryId`, `categoryType` (0 a department, 1 a subcategory) and `rank`. The newest rank per marketplace, ASIN and category is in `amazon_sales_rank_latest`, which is declared here.
 - For the live truth about one workspace — which tables exist, and what is in them — use the `listTables` and `describeTable` tools.
 - Table and column identifiers are case-sensitive and must be double-quoted in hand-written SQL.
