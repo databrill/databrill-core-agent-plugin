@@ -2,7 +2,7 @@ name: "amzop_latest__byStoreAsin"
 kind: "table"
 access: "read"
 category: "Amazon inventory and offers"
-description: "Latest observation time per (type, merchant, marketplace, ASIN) across the listing and orders report sources. deleted flips to true when an ASIN drops out of a snapshot source such as the all-listings or open-listings report; the orders writer never sets it."
+description: "Latest observation time per (type, merchant, marketplace, ASIN), from the listings and orders reports and from the Catalog Items fetch: amazon_sales_rank is the last fetch that returned a sales rank for the ASIN, amazon_catalog_item the last fetch that requested the ASIN. deleted flips to true when an ASIN drops out of a snapshot source such as the all-listings or open-listings report, and on an amazon_catalog_item row when Amazon did not return the requested ASIN; a later observation sets it back to false. The orders report and the amazon_sales_rank rows never set it."
 primaryKey:
   - "type"
   - "merchantId"
@@ -16,3 +16,11 @@ columns: |
   asin	TEXT
   time	TIMESTAMPTZ
   deleted	BOOLEAN	false
+indexes:
+  - name: "amzop_latest__byStoreAsin__type__store__deleted__time"
+    columns:
+      - "type"
+      - "merchantId"
+      - "marketplaceId"
+      - "deleted"
+      - "time"

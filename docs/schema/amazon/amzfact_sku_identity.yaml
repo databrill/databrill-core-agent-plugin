@@ -11,10 +11,10 @@ columns: |
   merchantId	TEXT		Amazon merchant (seller) id owning the SKU
   sku	TEXT		The seller's own SKU, as the inventory response reported it. May not exist as a listing.
   createdAt	TIMESTAMPTZ
-  updatedAt	TIMESTAMPTZ
+  updatedAt	TIMESTAMPTZ		Observation instant of the last change to FNSKU, ASIN or condition
   fnsku	TEXT	true	The FNSKU this label points at; joins to amzfact_fnsku_fbaInventory_latest.fnsku
   asin	TEXT	true
   condition	TEXT	true	Item condition as the seller described it
-  source	TEXT		Which writer last wrote this row. A literal union so a second source needs no DDL.
-  observedAtPoll	TIMESTAMPTZ	true	Instant the poll response reported this identity, not our write clock
-  contentHash	TEXT		Digest over (fnsku, asin, condition), used as the upsert's whereDistinct guard so an unchanged identity is not rewritten
+  source	TEXT		Source of the latest accepted identity observation: poll
+  observedAtPoll	TIMESTAMPTZ	true	Request instant of the latest accepted poll observation, including unchanged identity readings
+  contentHash	TEXT		Digest over (fnsku, asin, condition); observation metadata is excluded. Unchanged identity preserves updatedAt while accepted observations advance observedAtPoll.

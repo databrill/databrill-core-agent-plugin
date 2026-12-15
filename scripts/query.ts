@@ -25,16 +25,12 @@ const ALLOWED_START = /^(SELECT|WITH|EXPLAIN|SHOW|TABLE|VALUES)\b/i;
 const MODIFYING_KEYWORD =
 	/\b(INSERT|UPDATE|DELETE|MERGE|UPSERT|CREATE|ALTER|DROP|TRUNCATE|GRANT|REVOKE|COPY|CALL|DO|VACUUM|ANALYZE|REFRESH|REINDEX|CLUSTER|COMMENT|SECURITY|SET|RESET|COMMIT|ROLLBACK|BEGIN|LOCK|DISCARD|LISTEN|NOTIFY|UNLISTEN|PREPARE|EXECUTE|DEALLOCATE)\b/i;
 
-function takeValue(
-	args: readonly string[],
-	index: number,
-	option: string,
-): string {
-	const value = args[index + 1];
-	if (value === undefined || value.startsWith("--")) {
+function takeValue(remaining: Iterator<string>, option: string): string {
+	const next = remaining.next();
+	if (next.done === true || next.value.startsWith("--")) {
 		throw new Error(`${option} requires a value`);
 	}
-	return value;
+	return next.value;
 }
 
 function validateJsonValue(value: unknown): QueryParameter {
@@ -65,32 +61,33 @@ function parseParams(value: string): readonly QueryParameter[] {
 	return parsed.map(validateJsonValue);
 }
 
-function parseArguments(args: readonly string[]): QueryArguments {
+/**
+ * Reads the command line: `--wsid`, the optional `--format`, `--output` and `--params`, and exactly one
+ * SQL file. Throws with the option's message or the usage line on anything else.
+ */
+export function parseArguments(args: readonly string[]): QueryArguments {
 	const withWsid = Result.getOrThrow(parseWsidArgument(args));
 	const positional: string[] = [];
 	let format: OutputFormat = "json";
 	let output: string | undefined;
 	let params: readonly QueryParameter[] = [];
 
-	for (let index = 0; index < withWsid.rest.length; index += 1) {
-		const argument = withWsid.rest[index];
+	const remaining = withWsid.rest.values();
+	for (const argument of remaining) {
 		if (argument === "--format") {
-			const value = takeValue(withWsid.rest, index, "--format");
+			const value = takeValue(remaining, "--format");
 			if (value !== "json" && value !== "csv") {
 				throw new Error("--format must be json or csv");
 			}
 			format = value;
-			index += 1;
 			continue;
 		}
 		if (argument === "--output") {
-			output = takeValue(withWsid.rest, index, "--output");
-			index += 1;
+			output = takeValue(remaining, "--output");
 			continue;
 		}
 		if (argument === "--params") {
-			params = parseParams(takeValue(withWsid.rest, index, "--params"));
-			index += 1;
+			params = parseParams(takeValue(remaining, "--params"));
 			continue;
 		}
 		if (argument.startsWith("--")) {
@@ -99,13 +96,14 @@ function parseArguments(args: readonly string[]): QueryArguments {
 		positional.push(argument);
 	}
 
-	if (positional.length !== 1) {
+	const [file, ...extra] = positional;
+	if (file === undefined || extra.length > 0) {
 		throw new Error(
 			"Usage: query.ts --wsid ID [--format json|csv] [--output FILE] [--params JSON_ARRAY] QUERY.sql",
 		);
 	}
 
-	return { file: positional[0], format, output, params, wsid: withWsid.wsid };
+	return { file, format, output, params, wsid: withWsid.wsid };
 }
 
 function validationText(sqlText: string): string {
@@ -150,11 +148,13 @@ function csvCell(value: unknown): string {
 	return /[",\r\n]/.test(plain) ? `"${plain.replaceAll('"', '""')}"` : plain;
 }
 
-function renderCsv(rows: readonly Record<string, unknown>[]): string {
-	if (rows.length === 0) {
+/** Renders rows as CSV: the first row's keys as the header, then every row in that column order; `""` for none. */
+export function renderCsv(rows: readonly Record<string, unknown>[]): string {
+	const [first] = rows;
+	if (first === undefined) {
 		return "";
 	}
-	const columns = Object.keys(rows[0]);
+	const columns = Object.keys(first);
 	const lines = [columns.map(csvCell).join(",")];
 	for (const row of rows) {
 		lines.push(columns.map((column) => csvCell(row[column])).join(","));

@@ -21,7 +21,7 @@ columns: |
   createdAt	TIMESTAMPTZ		now()
   updatedAt	TIMESTAMPTZ		now()
   dateLast	DATE	true
-  value	NUMERIC
+  value	DOUBLE PRECISION
   currency	TEXT	true
   source	TEXT			ACTUAL | INFERRED | DEFAULT
   confidence	TEXT			HIGH | MED | LOW

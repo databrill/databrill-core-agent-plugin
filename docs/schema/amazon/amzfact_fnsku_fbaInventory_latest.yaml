@@ -2,7 +2,7 @@ name: "amzfact_fnsku_fbaInventory_latest"
 kind: "table"
 access: "read"
 category: "Amazon inventory and offers"
-description: "Current FBA inventory at the physical grain: one row per (merchant, marketplace, FNSKU), with the whole quantity tree flattened. Derived from amzspapi_fbaInventory_v1__InventorySummary, whose per-seller-SKU grain repeats a commingled FNSKU once per label and overstates units. Per-day history is in amzfact_fnsku_fbaInventory_history."
+description: "Current FBA inventory at the physical grain: one row per (merchant, marketplace, FNSKU), with the whole quantity tree flattened. Poll responses and validated inventory notifications update it in observation order. Notifications retain poll-only details with freshness observedAtPoll; mapped quantities follow the later accepted poll/stream instant. Per-day content-change history is in amzfact_fnsku_fbaInventory_history."
 primaryKey:
   - "merchantId"
   - "marketplaceId"
@@ -13,13 +13,13 @@ columns: |
   marketplaceId	TEXT		Marketplace the quantities were reported for; quantities are per marketplace
   fnsku	TEXT		Amazon fulfillment network SKU, which identifies the physical units. Equals the ASIN for commingled items.
   createdAt	TIMESTAMPTZ
-  updatedAt	TIMESTAMPTZ
+  updatedAt	TIMESTAMPTZ		Observation instant of the last change to ASIN, condition or quantities
   asin	TEXT	true	ASIN of the FNSKU, denormalised to save a join on every rollup
-  condition	TEXT	true	Item condition as the seller described it. Not part of the key; the writer reports an FNSKU whose summaries disagree on it.
-  source	TEXT		Which writer last wrote this row. A literal union so a second source needs no DDL.
-  observedAtPoll	TIMESTAMPTZ	true	Instant the poll response reported this state, not our write clock
-  observedAtStream	TIMESTAMPTZ	true	Instant the notification stream reported this state. Always null until that writer exists.
-  contentHash	TEXT		Digest over the quantity and identity state, used as the upsert's whereDistinct guard so an unchanged FNSKU row is not rewritten
+  condition	TEXT	true	Item condition reported by the poll, retained by notification updates. Freshness is observedAtPoll; null when unknown. The writer reports an FNSKU whose summaries disagree on condition.
+  source	TEXT		Source of the latest accepted observation, including observations with unchanged content
+  observedAtPoll	TIMESTAMPTZ	true	Request instant of the latest accepted poll observation, including unchanged readings. Freshness of condition, reserved future supply and researching/unfulfillable breakdowns retained by stream updates; null when no poll observation has been accepted.
+  observedAtStream	TIMESTAMPTZ	true	EventTime of the latest accepted inventory notification, including unchanged readings. ASIN and mapped quantities are as of the later accepted poll/stream instant; null when no stream observation was accepted.
+  contentHash	TEXT		Digest over the resulting ASIN, condition and all quantities after source-specific merging. Observation metadata is excluded; only meaningful content changes advance updatedAt and history.
   totalQuantity	INTEGER	true
   fulfillableQuantity	INTEGER	true
   inboundWorkingQuantity	INTEGER	true
@@ -41,4 +41,4 @@ columns: |
   defectiveQuantity	INTEGER	true
   expiredQuantity	INTEGER	true
   futureSupplyBuyableQuantity	INTEGER	true	Units Amazon reports as buyable future supply, sellable ahead of their arrival. Returned by the API under inventoryDetails.futureSupplyQuantity but absent from Amazon's published model. Not part of totalQuantity. Null when not reported, never 0.
-  reservedFutureSupplyQuantity	INTEGER	true	Units of future supply Amazon reports as reserved. Returned by the API under inventoryDetails.futureSupplyQuantity but absent from Amazon's published model. Not part of totalQuantity. Null when not reported, never 0.
+  reservedFutureSupplyQuantity	INTEGER	true	Units of future supply Amazon reports as reserved. Returned by the API under inventoryDetails.futureSupplyQuantity but absent from Amazon's published model. Not part of totalQuantity. Retained by notification updates, with freshness observedAtPoll. Unknown values are null; reported zero remains zero.

@@ -2,7 +2,7 @@ name: "amzfact_fnsku_fbaInventory_history"
 kind: "table"
 access: "read"
 category: "Amazon inventory and offers"
-description: "Per-day FBA inventory history at the physical grain: one row per (merchant, marketplace, FNSKU) and marketplace-local calendar date, with the lowest, highest, first and last fulfillable and buyable future-supply quantities among the changes recorded that day. A row exists only for a day on which the FNSKU's row in amzfact_fnsku_fbaInventory_latest changed, so a missing day means unchanged since the previous row. The value carried into a day is the previous row's Last, and the whole day's highest and lowest are GREATEST(Max, previous Last) and LEAST(Min, previous Last)."
+description: "Per-day FBA inventory history at the physical grain: one row per (merchant, marketplace, FNSKU) and marketplace-local calendar date, with the lowest, highest, first and last fulfillable and buyable future-supply quantities among accepted content changes from poll responses and inventory notifications. A row exists only for a day on which the FNSKU's content in amzfact_fnsku_fbaInventory_latest changed; source freshness alone writes no history. A missing day means unchanged since the previous row. The value carried into a day is the previous row's Last, and the whole day's highest and lowest are GREATEST(Max, previous Last) and LEAST(Min, previous Last)."
 primaryKey:
   - "merchantId"
   - "marketplaceId"
