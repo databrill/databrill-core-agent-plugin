@@ -2,7 +2,7 @@ name: "amzspapi_awd_v2024__InboundShipment"
 kind: "table"
 access: "read"
 category: "Amazon inventory and offers"
-description: "An AWD inbound shipment on the supplier-to-AWD leg, one row per (merchantId, shipmentId). Rows are seeded from shipment listings, which touch lastSeenAt, then enriched by a detail call, which sets lastFetchedAt. A listed shipmentUpdatedAt moving past the stored value is what triggers the next detail fetch, including after the shipment has closed."
+description: "An AWD inbound shipment on the supplier-to-AWD leg, one row per (merchantId, shipmentId). Rows are seeded from shipment listings, which touch lastSeenAt, then enriched by a detail call, which sets lastFetchedAt. completedDetailUpdatedAt records the API update timestamp whose details and SKU quantities committed together. A listing newer than that timestamp, or an unknown completed detail version, triggers the next detail fetch, including after the shipment has closed."
 primaryKey:
   - "merchantId"
   - "shipmentId"
@@ -19,7 +19,8 @@ columns: |
   destinationRegion	TEXT	true
   shipBy	TIMESTAMPTZ	true
   shipmentCreatedAt	TIMESTAMPTZ		API createdAt
-  shipmentUpdatedAt	TIMESTAMPTZ		API updatedAt; drives the detail-fetch decision
+  shipmentUpdatedAt	TIMESTAMPTZ		API updatedAt from the latest stored summary or detail response
+  completedDetailUpdatedAt	TIMESTAMPTZ	true
   lastSeenAt	TIMESTAMPTZ		Touched whenever the shipment appears in a listInboundShipments page
   lastFetchedAt	TIMESTAMPTZ	true
   originAddress	JSONB	true

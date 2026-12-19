@@ -10,8 +10,6 @@ columns: |
   name	type
   merchant_id	TEXT
   settlement_id	TEXT
-  created_at	TIMESTAMPTZ
-  updated_at	TIMESTAMPTZ
   settlement_start_date	TIMESTAMPTZ
   settlement_end_date	TIMESTAMPTZ
   deposit_date	TIMESTAMPTZ
