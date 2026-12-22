@@ -81,6 +81,12 @@ price for that term before saying so. Work at family level; per-ASIN purchase
 counts are too small to interpret. If you drop to SQL, read [Search Query Performance data shape](sqp-data-shape.md) first: the market totals repeat
 across our ASIN rows, and Amazon's per-search click rate is not a click-through rate.
 
+Question: Which advertised search terms waste spend, or deserve a keyword?
+
+Preferred path: `loadSearchTerms` for the product, grouped by campaign, ad group
+and target. With `clicksMin` set, a term without purchases is a candidate for a
+negative keyword and a term with purchases a candidate for a keyword of its own.
+
 Question: Is organic rank improving?
 
 Preferred path: `loadRank` scoped to the ASIN and marketplace. Lower numeric BSR
@@ -223,8 +229,8 @@ Question: Which child ASIN belongs to which family?
 Preferred path: `loadProducts` with `level: "asin"`, the relevant `stores`
 and the known child ASIN in `products`; read its configured `family` field.
 Use family level to browse families. After choosing products, the metric tools
-take family names in `products`, and `loadAds` and `loadTraffic` take
-`groupBy: "family"` — no SQL needed for that analysis.
+take family names in `products`, and `loadAds`, `loadSearchTerms` and
+`loadTraffic` take `groupBy: "family"` — no SQL needed for that analysis.
 
 Database path: use `brand_config_amazon_asin` (ASIN → family) and
 `brand_config_amazon_family`. The better-named `brand_ontology_amazon_asin` and

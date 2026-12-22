@@ -1,16 +1,17 @@
 ---
 name: dbl-metrics-ads
-description: Analyze Amazon PPC advertising performance metrics including impressions, clicks, orders, spend, sales, CTR, CR, CPC, ACOS, and ROAS. Use when the user asks about ad performance, PPC metrics, advertising efficiency, campaign analysis, ACOS/ROAS, or spend by ad type (SP/SB/SBV/SD).
+description: Analyze Amazon PPC advertising performance metrics including impressions, clicks, orders, spend, sales, CTR, CR, CPC, ACOS, and ROAS. Use when the user asks about ad performance, PPC metrics, advertising efficiency, campaign analysis, ACOS/ROAS, spend by ad type (SP/SB/SBV/SD), search-term harvesting or negative keywords. Do not use for Search Query Performance or market share on keywords.
 metadata:
-    type: metrics
+    type: metric
     audience: client
-    tool: loadAds
+    tool: loadAds, loadSearchTerms
 ---
 
 # Ad performance (PPC)
 
 Fetch advertising metrics from the **`core`** MCP server's
-**`loadAds`** tool. Do not write SQL for this — call the tool.
+**`loadAds`** tool. Do not write SQL for this — call the tool. For the customer
+search terms behind the ads, call `loadSearchTerms` (see "Search terms").
 
 ## Call
 
@@ -66,6 +67,49 @@ you mention. ACOS = spend/sales (lower is better); ROAS = sales/spend.
 `revenue` is total attributed sales and already includes halo out; the
 `*HaloOut` / `*HaloIn` fields break it down, so never add them on top.
 
+## Search terms
+
+Call `loadSearchTerms` for keyword harvesting and negative-keyword work. Start
+from the product. Example: "which search terms waste money on the garlic press" →
+`loadSearchTerms({ stores: "US", when: "P30D", products: "Garlic_Press", groupBy: "campaign,adGroup,target", clicksMin: 10 })`,
+because a negative keyword is set in a campaign or an ad group. The same call with
+`groupBy: "family"` gives each term's total for the family, and with `"asin"` its
+split by child ASIN.
+
+- **`stores`** (required) — as for `loadAds`.
+- **`when`** (required) — as for `loadAds`, up to 90 inclusive dates.
+- **`groupBy`** (required) — comma-separated:
+  `campaign, adGroup, target, adProduct, asin, parentAsin, family`. It sets the
+  level of detail; `products` alone does not split the rows.
+- `products` — family names, parent ASINs or child ASINs (optional).
+- `clicksMin` — keep rows with at least this many clicks over the window
+  (optional).
+- `campaignId`, `adGroupId`, `searchTerm`, `adProduct` — exact filters (optional).
+- `rowLimit` (1–1000, default 100) and `offset` (0–10000, default 0).
+
+Every row has the original `searchTerm`, which may be a query or a product
+identifier, with `merchantId`, `marketplaceId`, `currency`, the fields `groupBy`
+names and `impressions, clicks, spend, purchases, units, sales`. `target` and
+`targetMatchType` are the bid target, not the term. Keep merchants, marketplaces
+and currencies separate. Consider terms that spent money without purchases
+alongside converting terms, and verify a term's meaning before proposing a
+negative keyword.
+
+Impressions are incomplete, so never calculate CTR from this tool. Each Sponsored
+Brands figure counts once; one reported without an ASIN is assigned to the first
+ASIN of its ad's creative, so read a split by ASIN with that in mind. Rows without
+a known ASIN have `asin` `B0000000000` and match no `products` filter. Formats
+without reported terms are absent, recent conversions can change and historical
+ingestion duplicates can affect totals. `meta.stores` and `meta.dateDataLatest`
+give the latest source dates.
+
+A page's totals cover its rows only: say which pages you analyzed. When
+`meta.hasMore` is true, continue with `meta.nextOffset`, the explicit
+`meta.dateFirst` and `meta.dateLast`, and the same `groupBy` and filters. If
+`meta.narrowingRequired` is true, narrow the dates, products, campaign, ad group or
+term, or raise `clicksMin`. If a call times out, use fewer stores, a shorter window
+or one `campaignId`.
+
 ## Diagnose, don't restate
 
 Read `${CLAUDE_PLUGIN_ROOT}/docs/diagnosis-methods.md` before answering "ACOS is
@@ -101,7 +145,8 @@ numbers. For the declared columns and types of any Amazon table, read
 
 - `amzadapi_reports_v1__search_asin_placement__byDay` — adds `adProduct`,
   `campaignId`, `target`, `searchTerm`, `placementClassification`, `totalCost`;
-  search-term grain, so aggregate before use.
+  use `loadSearchTerms` for term totals and `loadAds` for supported breakdowns;
+  aggregate the source rows for other report grains.
 - `amzadapi_exports_v1__campaign` — campaign names, states, budgets.
 - `amzadapi_reports_v1__product01__byDay` — **has no impressions, clicks or
   cost**, despite the name. It carries the ad-format and halo breakdown only;

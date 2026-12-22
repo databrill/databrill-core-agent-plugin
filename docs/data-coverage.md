@@ -98,6 +98,40 @@ time. Amazon's advertising reports commonly lag by one or two days; use
 `meta.dateDataLatest`, which is null when the selected stores have no ad data.
 Rows with `haloInOnly: true` carry halo-in sales only.
 
+### `loadSearchTerms`
+
+Returns named reported search terms from Amazon's Search ASIN Placement report.
+Each row is one original term, merchant, marketplace and source currency, with
+source sums for impressions, clicks, spend, purchases, units and sales. A term
+can be a product identifier. The required `groupBy` splits the rows by any of
+`campaign`, `adGroup`, `target` (with its match type), `adProduct`, `asin`,
+`parentAsin` and `family`. `products` selects families, parent ASINs or child
+ASINs and does not split the rows: add `asin` to `groupBy` for a family's terms
+per child ASIN, or `family` for one total per term. Families are the configured
+ones without their per-country overrides, as in `loadAds`.
+
+Purchases, units and sales already include the report's attributed components.
+Rows with spend and zero purchases are included, and blank or unknown ad-product
+labels remain separate under `groupBy: "adProduct"`.
+
+Source impressions are incomplete. Each Sponsored Brands figure counts once: the
+per-ASIN rows when the report has any, else the aggregate row, assigned to the
+first ASIN of its ad's creative. Rows without a known ASIN have `asin`
+`B0000000000` and match no `products` filter. Formats without reported terms are
+absent. Recent conversions can change and historical ingestion duplicates can
+affect totals. The latest source date in `meta.dateDataLatest` and the per-store
+dates in `meta.stores` indicate freshness, with null for a store without report
+rows. An absent source table produces an error.
+
+Results cover up to 90 inclusive dates with optional exact campaign, ad group,
+term and ad-product filters, and `clicksMin` for the fewest clicks a row may have
+over the window. Each page contains up to 1000 rows, ordered by spend
+descending and identity. Use the resolved explicit dates and identical
+`groupBy` and filters with `meta.nextOffset` to read more when `meta.hasMore` is
+true. Narrow the request when `meta.narrowingRequired` is true. A call that times
+out needs fewer stores, a shorter window or one campaign. Page totals cover
+returned rows only and revisions between calls can shift offsets.
+
 ### `loadTraffic`
 
 Returns Amazon Sales & Traffic sessions, units, ordered-product sales, and

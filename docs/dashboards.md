@@ -35,6 +35,7 @@ Use MCP tools for curated metrics:
 
 - `loadTraffic` for sessions, units, sales, and conversion;
 - `loadAds` for spend, attributed sales, ACOS, and ROAS;
+- `loadSearchTerms` for the search terms behind the ads, with clicks, spend, and purchases;
 - `loadSqp` for search share;
 - `loadRank` for BSR;
 - `loadTflInventory` for current or as-of TFL warehouse stock;

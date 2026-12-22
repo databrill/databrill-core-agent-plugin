@@ -2,7 +2,7 @@ name: "amzagg_adsPerformance__detailDay"
 kind: "table"
 access: "read"
 category: "Amazon Marketing Stream"
-description: "Amazon Marketing Stream ads performance (ads-performance-v1) by day: amzms_adsPerformance_v1 summed over the hours of each date, one row per store, local date and dimension combination (dimKey), with every dimension column. date is the row's own local date in timeZone, not converted to the store's time zone. Deleted rows are left out; metrics whose sum is zero are NULL."
+description: "Amazon Marketing Stream ads performance (ads-performance-v1) by day: amzms_adsPerformance_v1 summed over the hours of each local date in the store's time zone, one row per store, date and dimension combination (dimKey), with every dimension column. A row delivered in another time zone counts on the store date of its hour. Deleted rows are left out; metrics whose sum is zero are NULL."
 primaryKey:
   - "merchantId"
   - "marketplaceId"
@@ -12,7 +12,7 @@ columns: |
   name	type	nullable	description
   merchantId	TEXT		Seller or vendor id of the store the row belongs to.
   marketplaceId	TEXT		Marketplace id of the store the row belongs to.
-  date	DATE		Local date of the row in its timeZone, as Amazon delivers it (date.value).
+  date	DATE		Local date in the store's time zone (the marketplace's).
   dimKey	UUID		The row's dimension combination as a UUID: the first 16 bytes of SHA-256 over the JSON array of [column name, value] pairs of every non-null dimension, under Amazon's column names, sorted by name. Date, hour, the stream subscription and dataset ids, the advertiser account id and the profile id are not in it.
   timeZone	TEXT	true	Amazon Marketing Stream ads-performance-v1 field timeZone.value.
   adId	TEXT	true	Amazon Marketing Stream ads-performance-v1 field ad.id.

@@ -1,6 +1,6 @@
 ---
 name: dbl-metrics-profitability
-description: Assess per-ASIN advertising profitability — ad spend, ad cost per sale, halo revenue, and (when cost inputs are provided) net margin and net profit per ad sale with and without halo. Use when the user asks whether ads/PPC are profitable, net margin, profit per sale, "is this product making money", or break-even ACOS.
+description: Assess per-ASIN advertising profitability — ad spend, ad cost per unit, halo revenue, and (when cost inputs are provided) net margin and net profit per ad-attributed unit with and without halo. Use when the user asks whether ads/PPC are profitable, net margin, profit per sale, "is this product making money", or break-even ACOS.
 metadata:
     type: metrics
     audience: client
@@ -36,22 +36,31 @@ inputs and currencies belong to that workspace only.
   "referralPct": 0.15, "storage": 0.3 } }, "familyDefault": { ... } }`.
 
 Example (no cost data yet): `loadEconomics({ stores: "US", when: "P4W" })` →
-returns the ad rollup (spend, ad cost per sale, halo) with margins zeroed and
+returns the ad rollup (spend, orders, units, halo) with margins zeroed and
 `source: "missing"`. Provide `economics` to get real margins.
 
 ## Read the output
 
 - `rollup[]` — per ASIN:
-  `totalSpend, totalDirectOrders, totalDirectRev,
-  totalHaloRev, avgCpc, avgCr, avgAcos, avgRoas`.
+  `totalSpend, totalDirectOrders, totalDirectUnits, totalDirectRev,
+  totalHaloRevIn, totalHaloRevOut, totalHaloUnitsIn, totalHaloUnitsOut,
+  avgCpc, avgCr, avgUnitsPerClickPct, avgAcos, avgRoas`.
+  Orders count purchases and units count items sold. `avgCr` is orders / clicks
+  as a percent, and `avgUnitsPerClickPct` is units / clicks as a percent.
+  Halo-in is revenue and units this ASIN received from other ASINs' ads.
+  Halo-out is revenue and units other ASINs received from this ASIN's ads.
 - `economics[]` — per ASIN:
-  `netBeforeAds, netMarginPct, avgAdCostPerSale,
-  netPerAdSaleNoHalo, haloProfitPerAdSale, netPerAdSaleWithHalo, source`.
+  `netBeforeAds, netMarginPct, avgAdCostPerUnit,
+  netPerAdUnitNoHalo, haloProfitPerAdUnit, netPerAdUnitWithHalo, source`.
+  The per-unit monetary fields divide by direct ad-attributed units, with halo-out
+  valued at the ASIN's own net margin.
 
 If `meta.hasCostInputs` is false, say so explicitly — margins are not real until
 the caller supplies the cost inputs. Read them from the two tables above first,
 then call again with `economics`; ask the user only for what they lack (no
 `UNIT_COGS` configured, for example).
+For ad cost per unit without cost inputs, divide `totalSpend` by
+`totalDirectUnits` when units are positive (otherwise zero).
 
 Cost inputs are usually per family rather than per variant; use `familyDefault`
 and pass a family to `products` when the client thinks in families

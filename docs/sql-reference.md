@@ -139,9 +139,10 @@ count collapse into one row and real stock disappears.
 
 `amzadapi_reports_v1__product01__byDay` has 61 columns and a name that sounds
 like the advertising performance table. It is not. For per-ASIN or per-family
-efficiency, call `loadAds` with `groupBy: "asin"` or `"family"`. Query
-`search_asin_placement__byDay` directly only when the question needs the search
-term; `loadAds` groups by campaign, ad type and placement.
+efficiency, call `loadAds` with `groupBy: "asin"` or `"family"`; it also groups
+by campaign, ad type and placement. For search terms, call `loadSearchTerms`.
+Query `search_asin_placement__byDay` directly only for what neither tool gives,
+such as search terms per day.
 
 Sponsored Brands can report a key's metrics in two forms in
 `search_asin_placement__byDay`: an aggregate row with an empty
@@ -152,7 +153,8 @@ placement). A key can have both forms or either
 form alone. Both forms can carry the same metrics, so summing every row counts
 such a key twice; keeping only the aggregate rows, or only the per-ASIN rows,
 loses the keys that have only the other form. Count each key once: its per-ASIN
-rows when it has any, else its aggregate row, as `loadAds` does at every grain:
+rows when it has any, else its aggregate row, as `loadAds` and `loadSearchTerms`
+do at every grain:
 
 ```sql
 SELECT sum(r."totalCost"::numeric) AS "spend"
@@ -171,9 +173,10 @@ WHERE r."merchantId" = $1 AND r."marketplaceId" = $2
         AND t."placementClassification" = r."placementClassification"))
 ```
 
-An aggregate row that counts names no ASIN; `loadAds` gives it the first
-creative ASIN of its ad (`amzadapi_exports_v1__ad`). `product01__byDay` has
-the same two forms per ad, converted product and `productRelevance`.
+An aggregate row that counts names no ASIN; `loadAds` and `loadSearchTerms` give
+it the first creative ASIN of its ad (`amzadapi_exports_v1__ad`).
+`product01__byDay` has the same two forms per ad, converted product and
+`productRelevance`.
 
 In `search_asin_placement__byDay`, `sales` is total attributed sales and
 **includes** halo sales on other ASINs (`sales` = `salesPromoted` +

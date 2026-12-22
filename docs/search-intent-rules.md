@@ -21,7 +21,7 @@ Product families are workspace-wide (`brand_config_amazon_family` has no store
 column), so a family rule takes its store from its own row and applies only to
 the ASINs of that family that this store advertises. An ASIN's family for the
 store's country is
-`COALESCE("countryToFamily"->>'<country code>', "family")` from
+`COALESCE("locationToFamily"->>'<country code>', "family")` from
 `brand_config_amazon_asin`.
 
 A family name can have parts separated by `:`, outermost first, to put
@@ -310,7 +310,7 @@ The store's listings with their status, family and title:
 
 ```sql
 SELECT l."asin", string_agg(DISTINCT l."status", ',') AS "status",
-  max(COALESCE(a."countryToFamily"->>l."country_code", a."family")) AS "family",
+  max(COALESCE(a."locationToFamily"->>l."country_code", a."family")) AS "family",
   max(a."labelInFamily") AS "labelInFamily", max(l."item_name") AS "title"
 FROM "amazon_listing_all" l
 LEFT JOIN "brand_config_amazon_asin" a ON a."asin" = l."asin"
@@ -446,7 +446,7 @@ candidate("word") AS (
   VALUES ('<word>'), ('<another word>'), ('<a prefix>')
 )
 SELECT c."word",
-  COALESCE(a."countryToFamily"->>m."country_code", a."family", '(no family) ' || t."asin") AS "family",
+  COALESCE(a."locationToFamily"->>m."country_code", a."family", '(no family) ' || t."asin") AS "family",
   sum(t."clicks") AS "clicks", sum(t."orders") AS "orders", round(sum(t."spend")::numeric, 2) AS "spend"
 FROM term_asin t
 JOIN candidate c ON t."term" ~ ('\m' || c."word")

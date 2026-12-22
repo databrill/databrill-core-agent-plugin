@@ -22,10 +22,10 @@ loadProducts({ level: "asin", stores: "US", products: "B012345678", columns: "as
 ```
 
 After choosing products, use the metric tools for analysis.
-`loadAds`, `loadTraffic`, `loadEconomics`, `loadRank` and `loadSqp` all accept
-family names in `products`, and `loadAds` / `loadTraffic` accept
-`groupBy: "family"`. `inventoryPacing` is family-native. This is the supported
-path and needs no SQL.
+`loadAds`, `loadSearchTerms`, `loadTraffic`, `loadEconomics`, `loadRank` and
+`loadSqp` all accept family names in `products`, and `loadAds`,
+`loadSearchTerms` and `loadTraffic` accept `groupBy: "family"`.
+`inventoryPacing` is family-native. This is the supported path and needs no SQL.
 
 ```text
 loadAds({ stores: "US", when: "P4W", groupBy: "family", derived: true })
@@ -35,8 +35,10 @@ loadTraffic({ stores: "US", when: "P8W", groupBy: "family", products: "Garlic_Pr
 ## In SQL, the mapping lives in `brand_config_*`
 
 - `brand_config_amazon_asin` — one row per ASIN: `asin`, `family`, `msku`,
-  `labelInFamily`, `labelStandalone`, and a `countryToFamily` JSONB override for
-  catalogues where an ASIN belongs to a different family per marketplace.
+  `labelInFamily`, `labelStandalone`, and a `locationToFamily` JSONB override for
+  catalogues where an ASIN belongs to a different family per country. The nullable
+  `familyHistorical` and `discontinuedAt` fields record the former family and the
+  time the customer discontinued the ASIN.
 - `brand_config_amazon_family` — one row per family: `family`, plus optional
   `category`, `msku`, `label`, `description`.
 
@@ -57,8 +59,26 @@ ORDER BY sales DESC
 
 Use `a."family"` alone when you only need the key; join
 `brand_config_amazon_family` when you want its label or category. Where
-`countryToFamily` is populated, prefer
-`COALESCE(a."countryToFamily"->>'<country code>', a."family")`.
+`locationToFamily` is populated, prefer
+`COALESCE(a."locationToFamily"->>'<country code>', a."family")`.
+
+When a customer discontinues an ASIN, record the time and copy its family to
+`familyHistorical` in a single update. Pass the discontinuation time, ASIN and
+update time as parameters, using UTC timestamps. The condition makes a repeated
+update preserve the recorded family and time.
+
+```sql
+UPDATE "brand_config_amazon_asin"
+SET "familyHistorical" = "family", "discontinuedAt" = $1, "updatedAt" = $3
+WHERE "asin" = $2 AND "discontinuedAt" IS NULL;
+```
+
+Keep `family` and `locationToFamily` as they are. Queries about any date, past dates
+included, group an ASIN by them, and unit costs and VAT rates set for a family are
+looked up by them, so clearing them would change the figures for past sales. To list
+only the current assortment, add `WHERE "discontinuedAt" IS NULL`.
+`familyHistorical` is free text, so it still names the former family if `family` is
+later changed or cleared.
 
 ## The `brand_ontology_*` views can be empty — that is not "no family data"
 
