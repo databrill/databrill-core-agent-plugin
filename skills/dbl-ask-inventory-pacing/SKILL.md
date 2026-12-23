@@ -4,15 +4,14 @@ description: Recommend how advertising should respond to inventory — pause, th
 metadata:
     type: question
     audience: client
-    tool: inventoryPacing
+    tool: loadInventory
 ---
 
 # How should ads respond to inventory?
 
-Answer with the **`core`** MCP server's **`inventoryPacing`** tool.
-Per family it joins the **runway** (days of stock at current velocity) with
-current ad spend and returns a concrete action — don't reconstruct this
-yourself.
+Read the facts with the **`core`** MCP server's **`loadInventory`** tool, then
+decide with the rules below. The tool returns stock, sales velocity, runway
+(days of stock at current velocity) and ad spend, and gives no advice.
 
 ## Call
 
@@ -21,86 +20,94 @@ selected `wsid`. A workspace-scoped connector supplies it in the URL. Never
 infer a target from `stores` or a `listWorkspaces` result with one entry; do not
 fan this analysis out silently.
 
-`inventoryPacing` parameters:
+`loadInventory` parameters:
 
-- **`stores`** (required) — country / region / marketplaceId / `*` /
+- `stores` (required) — country / region / marketplaceId / `*` /
   `{merchantId}-{scope}`.
-- `velocityDays` (default 7) — window for units/day.
-- `spendWindowDays` (default 7) — window for ad spend/day.
-- `criticalDays` (7), `lowDays` (21), `overstockDays` (90) — the runway bands.
-- `minSpendPerDay` (1), `minVelocity` (0.2) — noise floors.
+- `products` — child or parent ASINs, family names, FNSKUs or seller SKUs,
+  comma-separated and matched exactly.
+- `velocityDays` (default 7, 1 to 28) — days of sales behind units per day; ad
+  spend covers the same days.
+- `limit` (default 250, at most 1000) — rows in each of `data`, `asins` and
+  `families`.
 
 Example: "we're low on the Garlic Presses in the US — what about ads?" →
-`inventoryPacing({ stores: "US" })` (then read the Garlic_Press row).
+`loadInventory({ stores: "US", products: "Garlic_Press" })`.
 
 ## Read the output
 
-Each `data[]` row is a family with `runwayDays`, `available`, `inbound`,
-`velocityPerDay`, `adSpendPerDay`, `tacos`, and the recommendation: **`action`**
-(`pause` / `throttle` / `hold` / `ramp`), `severity`, and a `rationale`. Rows
-are sorted most-actionable first (pause → throttle → ramp → hold).
+- `asins[]` — one row per ASIN and store: `available`, `inbound`, `unitsSold`,
+  `velocityPerDay`, `runwayDays`, `runwayWithInboundDays`, `noRecentSales`,
+  `adSpend`, `family`.
+- `families[]` — the same figures over each family, with `asinsOutOfStock`,
+  `asinsOutOfStockWithSales`, `asinsWithUnknownStock`, `shortestRunwayDays` and
+  `shortestRunwayAsin`.
+- `data[]` — the stock behind them, per FNSKU.
+- `meta.stores[]` — `dateFirst` to `dateLast`, the days units and spend cover;
+  `dateLastCompleted`, yesterday there; `adDateLast`, the latest day with ad
+  data.
 
-The logic:
+Three things to check before deciding:
 
-- **pause** — runway ≤ critical and ad spend is active with no inbound relief:
-  ads are paying to accelerate an imminent stockout.
-- **throttle** — critical/low but inbound restock bridges the gap, or low runway
-  with spend to trim.
-- **ramp** — overstock (≥ `overstockDays`, storage-fee risk): push spend/deals
-  to sell down.
-- **hold** — healthy, or too slow to be inventory-driven, or nothing to cut.
+- null is unknown, never zero. With `available`, `velocityPerDay` or `adSpend`
+  null, say which input is missing and recommend nothing that rests on it. A
+  family's figure is null when one of its ASINs' is; the other ASINs' rows can
+  still be judged.
+- `adSpend` is a total. For spend per day, divide by the days from `dateFirst`
+  to the earlier of `dateLast` and `adDateLast`.
+- When `dateLast` is before `dateLastCompleted`, sales data is behind: name the
+  day the figures end on.
 
-**Worst-variant caveat:** pacing acts on the family, but stockouts are
-per-variant. A healthy family can carry a `rationale` caveat naming a child ASIN
-that's critically low — restock or exclude it; don't push spend onto an
-out-of-stock child.
+Never add `available` across marketplaces: where one FBA pool serves several, as
+Pan-European FBA does, each reports the whole pool. Each one's runway then sets
+the shared stock against its own sales alone and reads longer than the stock
+supports.
 
-## Answer "by how much?"
+## Decide per ASIN first, then per family
 
-The tool returns a category; the follow-up is always "by how much?". Get a
-number by comparing the period before a spend change with the period after,
-taking ad spend per day and units per day in each:
+Stockouts happen per ASIN, and a family total hides them. Judge each ASIN of the
+family from its `asins[]` row before you say anything about the family. If
+`meta.rows.asins.isTruncated` is true, call again with `products` set to that
+family so that no ASIN is missing.
 
-```text
-cost_per_extra_unit = (spend_after - spend_before)
-                      ÷ (units_after - units_before)
-```
+The bands are a starting point, not a rule of Amazon's: 7 days or less is
+critical, 21 or less is low, 90 or more is overstock. Use the seller's own lead
+time when they give one, and say which bands you used. Ignore ad spend too small
+to matter.
 
-Set that cost against the selling price to see whether an extra unit is worth
-buying. Then solve backwards for the target:
+- Pause — runway is critical, the ASIN has ad spend, and
+  `runwayWithInboundDays` does not get past the low band: ads are paying to
+  bring the stockout forward.
+- Throttle — runway is critical but inbound stock carries it past the low band,
+  or runway is low without that relief, and there is spend to trim.
+- Ramp — overstock: spend or deals can sell it down before storage fees rise.
+- Hold — anything else, including a product that sells too slowly for its
+  runway to mean much.
 
-```text
-target_units_per_day = available ÷ target_runway_days
-target_spend_per_day = spend_before + (target_units_per_day - units_before)
-                                      × cost_per_extra_unit
-```
+Then, for each ASIN with `available` 0:
 
-Use `loadAds` (spend) and `loadTraffic` (units) for the two windows. State the
-assumption: the relationship is locally linear over the spend range actually
-observed — don't extrapolate to zero or past the maximum seen.
-`${CLAUDE_PLUGIN_ROOT}/docs/diagnosis-methods.md` has the full method.
+- With ad spend, stop advertising it, whatever its family looks like.
+- With `noRecentSales` true it may have been out of stock for the whole window,
+  or be discontinued. `loadAmazonFbaStockouts` says when it ran out.
 
-## Caveats
+Recommend a ramp for a family only after its out-of-stock and critical ASINs are
+excluded from the campaigns, and name them. A healthy family runway is no reason
+to push spend onto a product that has none to sell.
 
-- **Commingled stock is counted once.**
-  `amzspapi_fbaInventory_v1__InventorySummary` is keyed by seller SKU and
-  repeats a commingled FNSKU once per SKU pointing at it. `inventoryPacing`
-  counts each FNSKU once per merchant and marketplace, from its most recently
-  updated summary, the rule `amzfact_fnsku_fbaInventory_latest` is built with,
-  and each row holds one merchant's stock only. If you total units yourself, use
-  `dbl-metrics-amazon-inventory` (`amzfact_fnsku_fbaInventory_latest`); summing
-  the summary table overstates commingled stock.
-- Runway can overestimate when FBA inventory is one stock region shared across EU marketplaces
-  (no programmatic split). Cross-check with `dbl-metrics-traffic` velocity if a
-  call is close.
-- `inventoryPacing` has no product filter: it returns every family in the
-  requested stores, so a family's answer is its row in that output, however
-  large the output is.
-- For the declared columns and types of the tables named here, or of any other
-  Amazon table, read `${CLAUDE_PLUGIN_ROOT}/docs/schema/amazon/index.tsv` and
-  then that table's `.yaml` beside it.
+Inbound units include shipments not yet sent (`inboundWorkingQuantity` in
+`data[]`). When a decision rests on inbound, check how much of it is only that.
+
+## "By how much?"
+
+There is no reliable figure. Units and spend before and after a change differ
+for many reasons besides the change, so do not compute a target spend from them.
+Give the direction, the current spend per day and the days of stock left,
+propose a step the seller is comfortable with, and read `loadInventory` again
+after a few days of data.
 
 ## Follow-ups
 
-Pair with `dbl-metrics-amazon-inventory` (true unit counts),
-`dbl-metrics-traffic` (velocity) and `dbl-metrics-ads` (where the spend is).
+Pair with `dbl-metrics-amazon-inventory` (unit counts and how to read them),
+`dbl-metrics-amazon-inventory-history` (when a product ran out),
+`dbl-metrics-traffic` (sessions and conversion) and `dbl-metrics-ads` (where the
+spend is).

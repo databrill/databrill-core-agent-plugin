@@ -19,7 +19,7 @@ Two habits change most answers from a number into a finding: report every ratio
 against a baseline (the store's own average and the same product in a prior
 period), and break a flat store total down by family before concluding nothing
 happened. [Diagnosis methods](diagnosis-methods.md) has both, plus the
-decompositions behind "why did ACOS move" and "cut spend by how much".
+decomposition behind "why did ACOS move".
 
 ## Advertising
 
@@ -98,10 +98,10 @@ and a product has ranks in several categories.
 
 Question: How many units of Amazon FBA stock do we hold?
 
-Preferred path: `executeSql` against `amzfact_fnsku_fbaInventory_latest`, one row per
-`(merchantId, marketplaceId, fnsku)` — see `dbl-metrics-amazon-inventory`.
-Always filter to one marketplace; FNSKUs overlap across marketplaces, so a
-cross-marketplace total double counts. Never total
+Preferred path: `loadInventory`, with stock per FNSKU in `data` and totals per
+ASIN and family — see `dbl-metrics-amazon-inventory`. Total one marketplace at a
+time; FNSKUs overlap across marketplaces, so a cross-marketplace total double
+counts. In SQL, read `amzfact_fnsku_fbaInventory_latest` and never total
 `amzspapi_fbaInventory_v1__InventorySummary` or the
 `amazon_fba_inventory_summary` view: they are keyed by seller SKU and repeat a
 commingled FNSKU once per label, which overstates fulfillable units
@@ -130,11 +130,12 @@ period.
 
 Question: Should advertising change because of Amazon inventory?
 
-Preferred path: `inventoryPacing`. It combines Amazon FBA inventory runway and
-ad spend. Call out the worst-variant caveat and any inbound stock. It counts
-each commingled FNSKU once per merchant and marketplace. Where one stock pool
-serves several marketplaces, as Amazon's Pan-European FBA does, each of those
-marketplaces' runway reads longer than the stock supports.
+Preferred path: `loadInventory`, read with `dbl-ask-inventory-pacing`. The tool
+returns runway and ad spend per ASIN and family; the guide turns them into a
+decision. Judge each ASIN before its family, since a family total hides one that
+has run out. Where one stock pool serves several marketplaces, as Amazon's
+Pan-European FBA does, each of those marketplaces' runway reads longer than the
+stock supports.
 
 Question: What stock is held by The Fulfillment Lab?
 
@@ -202,10 +203,10 @@ total would be an estimate.
 
 Question: Which products are at risk of storage fees or overstock?
 
-Amazon path: take unit counts from `amzfact_fnsku_fbaInventory_latest` and the ads
-decision from `inventoryPacing`. Inspect `amzreport_FBA_INVENTORY_PLANNING` for
-inventory age and storage-fee detail, which the fact table does not carry — but
-do not take its unit totals over the fact table's. `amazon_fba_inventory_summary`
+Amazon path: take unit counts and runway from `loadInventory`, and the ads
+decision from `dbl-ask-inventory-pacing`. Inspect `amzreport_FBA_INVENTORY_PLANNING` for
+inventory age and storage-fee detail, which the tool does not return — but
+do not take its unit totals over the tool's. `amazon_fba_inventory_summary`
 is per seller SKU and must not be totalled.
 
 ## Listings and catalog
@@ -277,12 +278,12 @@ Database path: inspect `wmt_orders_v3__Order`, `wmt_orders_v3__OrderLine`, and
 5. Write one bounded, read-only query with double-quoted identifiers and
    supply values according to the execution path:
 
-   - MCP `executeSql` takes no bind parameters. Put values in the SQL as correctly
-     quoted/escaped literals; replace `$1`, `$2`, and so on in reference examples
-     with those literals before calling it. Use single quotes for strings and
-     double an embedded apostrophe, for example `'O''Brien'`.
-   - The Deno helper binds `$1`, `$2`, and so on through `scripts/query.ts --params`.
-   - The n8n Postgres node binds them through its Query Parameters field.
+    - MCP `executeSql` takes no bind parameters. Put values in the SQL as correctly
+      quoted/escaped literals; replace `$1`, `$2`, and so on in reference examples
+      with those literals before calling it. Use single quotes for strings and
+      double an embedded apostrophe, for example `'O''Brien'`.
+    - The Deno helper binds `$1`, `$2`, and so on through `scripts/query.ts --params`.
+    - The n8n Postgres node binds them through its Query Parameters field.
 
 6. Check row count, duplicates at the intended grain, nulls, min/max dates, and
    currency before interpreting the result.

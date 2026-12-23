@@ -25,7 +25,8 @@ After choosing products, use the metric tools for analysis.
 `loadAds`, `loadSearchTerms`, `loadTraffic`, `loadEconomics`, `loadRank` and
 `loadSqp` all accept family names in `products`, and `loadAds`,
 `loadSearchTerms` and `loadTraffic` accept `groupBy: "family"`.
-`inventoryPacing` is family-native. This is the supported path and needs no SQL.
+`loadInventory` accepts family names in `products` and totals each family in
+`families`. This is the supported path and needs no SQL.
 
 ```text
 loadAds({ stores: "US", when: "P4W", groupBy: "family", derived: true })
@@ -63,9 +64,10 @@ Use `a."family"` alone when you only need the key; join
 `COALESCE(a."locationToFamily"->>'<country code>', a."family")`.
 
 When a customer discontinues an ASIN, record the time and copy its family to
-`familyHistorical` in a single update. Pass the discontinuation time, ASIN and
-update time as parameters, using UTC timestamps. The condition makes a repeated
-update preserve the recorded family and time.
+`familyHistorical` in a single update. `writeSql` takes no bind parameters: write
+the discontinuation time, ASIN and update time as quoted literals in place of
+`$1`, `$2` and `$3`, using UTC timestamps. The condition makes a repeated update
+preserve the recorded family and time.
 
 ```sql
 UPDATE "brand_config_amazon_asin"

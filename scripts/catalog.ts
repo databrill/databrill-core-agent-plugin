@@ -1,8 +1,9 @@
 import { Result } from "effect";
-import postgres from "npm:postgres@3.4.11";
+import postgres from "postgres";
 import { runEffectPromise } from "./lib/effectCompat.ts";
 import { parseWsidArgument } from "./lib/parseWsidArgument.ts";
 import { resolveConnection } from "./lib/resolveConnection.ts";
+import process from "node:process";
 
 interface CatalogRow {
 	readonly relation: string;
@@ -17,11 +18,7 @@ function cell(value: string | number): string {
 	return String(value).replaceAll("|", "\\|").replaceAll("\n", " ");
 }
 
-function renderMarkdown(
-	connectionLabel: string,
-	schema: string,
-	rows: readonly CatalogRow[],
-): string {
+function renderMarkdown(connectionLabel: string, schema: string, rows: readonly CatalogRow[]): string {
 	const lines = [
 		"# Live Databrill database catalog",
 		"",
@@ -34,9 +31,9 @@ function renderMarkdown(
 
 	for (const row of rows) {
 		lines.push(
-			`| ${cell(row.relation)} | ${cell(row.kind)} | ${cell(row.position)} | ${cell(row.column)} | ${
-				cell(row.dataType)
-			} | ${cell(row.nullable)} |`,
+			`| ${cell(row.relation)} | ${cell(row.kind)} | ${cell(row.position)} | ${cell(row.column)} | ${cell(
+				row.dataType,
+			)} | ${cell(row.nullable)} |`,
 		);
 	}
 
@@ -44,7 +41,7 @@ function renderMarkdown(
 }
 
 async function main(): Promise<void> {
-	const { wsid, rest } = Result.getOrThrow(parseWsidArgument(Deno.args));
+	const { wsid, rest } = Result.getOrThrow(parseWsidArgument(process.argv.slice(2)));
 	if (rest.length > 0) {
 		throw new Error(`Unknown argument(s): ${rest.join(" ")}`);
 	}
@@ -85,6 +82,6 @@ async function main(): Promise<void> {
 if (import.meta.main) {
 	main().catch((error: unknown) => {
 		console.error(error instanceof Error ? error.message : String(error));
-		Deno.exitCode = 1;
+		process.exitCode = 1;
 	});
 }

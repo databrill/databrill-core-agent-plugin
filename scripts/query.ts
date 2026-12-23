@@ -1,8 +1,10 @@
 import { Result } from "effect";
-import postgres from "npm:postgres@3.4.11";
+import postgres from "postgres";
 import { runEffectPromise } from "./lib/effectCompat.ts";
 import { parseWsidArgument } from "./lib/parseWsidArgument.ts";
 import { resolveConnection } from "./lib/resolveConnection.ts";
+import { readFile, writeFile } from "node:fs/promises";
+import process from "node:process";
 
 type OutputFormat = "json" | "csv";
 type QueryParameter =
@@ -34,21 +36,14 @@ function takeValue(remaining: Iterator<string>, option: string): string {
 }
 
 function validateJsonValue(value: unknown): QueryParameter {
-	if (
-		value === null || typeof value === "string" || typeof value === "number" ||
-		typeof value === "boolean"
-	) {
+	if (value === null || typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
 		return value;
 	}
 	if (Array.isArray(value)) {
 		return value.map(validateJsonValue);
 	}
 	if (typeof value === "object") {
-		return Object.fromEntries(
-			Object.entries(value).map((
-				[key, nested],
-			) => [key, validateJsonValue(nested)]),
-		);
+		return Object.fromEntries(Object.entries(value).map(([key, nested]) => [key, validateJsonValue(nested)]));
 	}
 	throw new Error("--params contains a value that JSON cannot represent");
 }
@@ -127,14 +122,10 @@ export function assertReadOnlyStatement(sqlText: string): string {
 	}
 
 	if (!ALLOWED_START.test(inspectedBody)) {
-		throw new Error(
-			"Statement must begin with SELECT, WITH, EXPLAIN, SHOW, TABLE, or VALUES",
-		);
+		throw new Error("Statement must begin with SELECT, WITH, EXPLAIN, SHOW, TABLE, or VALUES");
 	}
 	if (MODIFYING_KEYWORD.test(inspectedBody)) {
-		throw new Error(
-			"Statement contains a modifying or session-control keyword",
-		);
+		throw new Error("Statement contains a modifying or session-control keyword");
 	}
 
 	return trimmed;
@@ -163,8 +154,8 @@ export function renderCsv(rows: readonly Record<string, unknown>[]): string {
 }
 
 async function main(): Promise<void> {
-	const args = parseArguments(Deno.args);
-	const statement = assertReadOnlyStatement(await Deno.readTextFile(args.file));
+	const args = parseArguments(process.argv.slice(2));
+	const statement = assertReadOnlyStatement(await readFile(args.file, "utf8"));
 	const connection = await runEffectPromise(resolveConnection(args.wsid));
 	const sql = postgres(connection.database.postgresUrl, {
 		max: 1,
@@ -181,7 +172,7 @@ async function main(): Promise<void> {
 		if (args.output === undefined) {
 			console.log(rendered.trimEnd());
 		} else {
-			await Deno.writeTextFile(args.output, rendered);
+			await writeFile(args.output, rendered);
 			console.error(`Wrote ${rows.length} row(s) to ${args.output}`);
 		}
 	} finally {
@@ -192,6 +183,6 @@ async function main(): Promise<void> {
 if (import.meta.main) {
 	main().catch((error: unknown) => {
 		console.error(error instanceof Error ? error.message : String(error));
-		Deno.exitCode = 1;
+		process.exitCode = 1;
 	});
 }

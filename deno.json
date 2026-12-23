@@ -1,33 +1,7 @@
 {
 	"lock": false,
 	"imports": {
-		"effect": "npm:effect@4.1.7"
-	},
-	"tasks": {
-		"check": "deno check --quiet",
-		"ci": "deno task static:ci",
-		"fmt:check": "deno fmt --check",
-		"fmt": "deno fmt",
-		"lint": "deno lint",
-		"static:ci": "deno --quiet task fmt:check && deno --quiet task check && deno --quiet task lint",
-		"static": "deno --quiet fmt && deno --quiet task check && deno --quiet task lint"
-	},
-	"fmt": {
-		"useTabs": true,
-		"lineWidth": 120,
-		"indentWidth": 4,
-		"semiColons": true,
-		"singleQuote": false,
-		"proseWrap": "preserve",
-		"exclude": [
-			"docs/schema"
-		]
-	},
-	"lint": {
-		"rules": {
-			"tags": [
-				"recommended"
-			]
-		}
+		"effect": "npm:effect@4.1.7",
+		"postgres": "npm:postgres@3.4.11"
 	}
 }

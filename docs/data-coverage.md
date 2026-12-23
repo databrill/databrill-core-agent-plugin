@@ -170,13 +170,20 @@ Compares a recent window with a prior baseline and attributes sales-per-day
 change to traffic, conversion, and average selling price, with advertising and
 organic-channel signals.
 
+### `loadInventory`
+
+Returns current Amazon stock as one row per merchant, marketplace and FNSKU,
+with totals per ASIN and per family: available and inbound units, units sold,
+velocity, runway, and ad spend over the same days. Products without recent
+sales are included, and a family says how many of its ASINs are out of stock.
+null means unknown, never zero. `meta.stores` says per store which days the
+units came from and how recent each source is. It gives no advice;
+`dbl-ask-inventory-pacing` has the rules for an ads decision.
+
 ### `inventoryPacing`
 
-Joins Amazon FBA inventory runway with current advertising spend and recommends
-pause, throttle, hold, or ramp by product family. It counts each commingled
-FNSKU once per merchant and marketplace. For the unit counts themselves, query
-`amzfact_fnsku_fbaInventory_latest` via `executeSql`. There is no dedicated MCP
-tool for FBA stock levels yet.
+Superseded by `loadInventory` and kept for existing callers. It recommends
+pause, throttle, hold, or ramp by product family from the same kinds of data.
 
 ### `loadAmazonFbaStockouts`
 
@@ -258,8 +265,8 @@ contain:
 Use `executeSql`, or the read-only Deno or n8n path, for these sources.
 `loadProducts` exposes selected catalog and listing fields for discovery, as
 listed above; it does not replace SQL for the remaining fields or history.
-`loadTflInventory` reads TFL daily warehouse stock. `inventoryPacing` remains a
-separate tool that reads Amazon FBA inventory; do not present either source as
+`loadTflInventory` reads TFL daily warehouse stock and `loadInventory` reads
+Amazon stock; do not present either source as
 the other, and never add Amazon, TFL and Shopify units together without saying
 which network each figure belongs to — Shopify's locations may be the TFL
 warehouse rather than a separate pool.

@@ -1,7 +1,7 @@
 # Databrill Core Agent
 
 This Claude plugin gives a Databrill client one supported way to explore their
-data in Claude Code or Cowork. It combines:
+data in Claude Code or in Claude on the web and desktop. It combines:
 
 - the hosted `core` MCP connector and its OAuth sign-in;
 - skills for advertising, traffic, search, rank, profitability, sales-drop,
@@ -43,14 +43,18 @@ For local plugin development:
 claude --plugin-dir /path/to/databrill-core-agent-plugin
 ```
 
-## Install in Cowork
+## Install in Claude on the web or desktop
 
 Open Customize → Plugins. Add this GitHub repository as a marketplace. Install
 `databrill-core`, leave the MCP URL empty unless Databrill supplied a scoped
 one, then connect the `core` server and complete OAuth.
 
-The plugin is for Claude Code and Cowork. A plain Claude chat can use the same
-remote connector, but it does not install this skill package.
+The plugin then works in any new conversation. The Deno helpers need a computer
+with Deno and a direct database credential, so use them from Claude Code.
+
+To get a new version, open Customize → Plugins → Add → Manage marketplaces and
+select **Check for updates** for this marketplace, or turn on **Sync
+automatically**.
 
 ## Choose a scope
 

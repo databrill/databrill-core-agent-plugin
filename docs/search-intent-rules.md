@@ -46,13 +46,13 @@ placement in the page's estimate, so put terms that convert alike in one categor
   room to insert.
 - **`brand`**: which kind of brand the category's terms name; `NULL` when they
   name none (generic product or need terms).
-  - `OWN`: the store owner's own brand or product-line names.
-  - `COMPETITOR`: a brand whose products compete with the store's.
-  - `PARTNER`: a brand or store of the same owner that competes with this
-    one. The click is not lost to the owner, which makes it a different case
-    from a competitor.
-  - `COMPLEMENT`: a brand the store's product is often bought with or used
-    beside; a term naming it can be a positive rather than a negative.
+    - `OWN`: the store owner's own brand or product-line names.
+    - `COMPETITOR`: a brand whose products compete with the store's.
+    - `PARTNER`: a brand or store of the same owner that competes with this
+      one. The click is not lost to the owner, which makes it a different case
+      from a competitor.
+    - `COMPLEMENT`: a brand the store's product is often bought with or used
+      beside; a term naming it can be a positive rather than a negative.
 - **`comment`**: why the category exists, in a few words.
 
 The page also shows five fixed groups. They are not rows and have no brand:
@@ -75,56 +75,56 @@ one family or at one ASIN. The primary key is the store, `level`, `product`,
 at one product as two rows.
 
 - **`level`** and **`product`**: where the rule applies.
-  - `STORE`, `product` `*`: every advertised ASIN of the store.
-  - `FAMILY`, `product` a `family` value or its first parts before a `:`: the
-    store's advertised ASINs of that family and of every family within it.
-  - `ASIN`, `product` the ASIN in upper case: that one advertised ASIN.
+    - `STORE`, `product` `*`: every advertised ASIN of the store.
+    - `FAMILY`, `product` a `family` value or its first parts before a `:`: the
+      store's advertised ASINs of that family and of every family within it.
+    - `ASIN`, `product` the ASIN in upper case: that one advertised ASIN.
 - **`matchKind`**: how `pattern` is compared with the term's words.
-  - `EXACT`: the pattern's words are all of the term's words, in order.
-  - `PHRASE`: the pattern's words appear in the term next to each other and in
-    order.
-  - `ALL_WORDS`: each pattern word matches a different word of the term, in
-    any order, with any words between.
+    - `EXACT`: the pattern's words are all of the term's words, in order.
+    - `PHRASE`: the pattern's words appear in the term next to each other and in
+      order.
+    - `ALL_WORDS`: each pattern word matches a different word of the term, in
+      any order, with any words between.
 - **`pattern`**: lower-case words separated by single spaces, written as a
   normalised term would read (step 1).
-  - A word may end in `*` to match every term word that starts with what comes
-    before it: `mug*` matches `mug`, `mugs` and `mugshot`. A prefix also
-    matches words nobody meant, so a short list of alternatives is often
-    better.
-  - A pattern that starts and ends with `|` is a list of alternatives, each a
-    plain pattern: `|mug|mugs|`, `|travel mug|travel cup|`. The rule matches
-    when any alternative matches; they are tried in the order written. An
-    empty alternative is dropped. A `|` anywhere else is read as a space.
-  - Accents are kept and nothing is stemmed: write each spelling the shoppers
-    use.
+    - A word may end in `*` to match every term word that starts with what comes
+      before it: `mug*` matches `mug`, `mugs` and `mugshot`. A prefix also
+      matches words nobody meant, so a short list of alternatives is often
+      better.
+    - A pattern that starts and ends with `|` is a list of alternatives, each a
+      plain pattern: `|mug|mugs|`, `|travel mug|travel cup|`. The rule matches
+      when any alternative matches; they are tried in the order written. An
+      empty alternative is dropped. A `|` anywhere else is read as a space.
+    - Accents are kept and nothing is stemmed: write each spelling the shoppers
+      use.
 - **`effect`**: what a match does.
-  - `SEED`: makes the term relevant to the product, in `termCategory`, with
-    `relevance` as its starting score. Only a seed puts a term in a category.
-  - `MODIFIER`: adds `relevance` to a seed's score, using only words the seed
-    did not use. It never makes a term relevant on its own.
-  - `EXCLUDE`: puts the term out for the products the rule applies to, unless
-    a positive rule lifts it (step 4).
+    - `SEED`: makes the term relevant to the product, in `termCategory`, with
+      `relevance` as its starting score. Only a seed puts a term in a category.
+    - `MODIFIER`: adds `relevance` to a seed's score, using only words the seed
+      did not use. It never makes a term relevant on its own.
+    - `EXCLUDE`: puts the term out for the products the rule applies to, unless
+      a positive rule lifts it (step 4).
 - **`termCategory`**: the category a `SEED` puts the term in; `NULL` for the
   other effects.
 - **`relevance`**:
-  - `SEED`: `3` the shortest name a buyer would give the product; `4` and `5`
-    a longer, more exact name, which is rare: a term usually reaches them
-    through modifiers; `2` a looser name, or one that names other products
-    too. There is no `1`: exclusion is an effect, not a score. `0` puts
-    the term in the seed's category without making it relevant to the product,
-    for a word that groups terms but says nothing about the product: the own
-    brand, an occasion, a gift. Only another seed makes such a term relevant.
-  - `MODIFIER`: `-2`, `-1`, `1` or `2`.
-  - `EXCLUDE`: `NULL`.
+    - `SEED`: `3` the shortest name a buyer would give the product; `4` and `5`
+      a longer, more exact name, which is rare: a term usually reaches them
+      through modifiers; `2` a looser name, or one that names other products
+      too. There is no `1`: exclusion is an effect, not a score. `0` puts
+      the term in the seed's category without making it relevant to the product,
+      for a word that groups terms but says nothing about the product: the own
+      brand, an occasion, a gift. Only another seed makes such a term relevant.
+    - `MODIFIER`: `-2`, `-1`, `1` or `2`.
+    - `EXCLUDE`: `NULL`.
 - **`exclusiveWithin`**: makes the pattern's words exclusive to the rule's
   product within a scope. Every other ASIN in the scope is excluded for a term
   the pattern matches, unless a positive rule in that ASIN's chain, at the
   exclusion's depth or deeper, covers those words (step 4 below).
-  - `STORE`: every other advertised ASIN of the store.
-  - `FAMILY`: every other ASIN of the rule's ASIN's own family, not of the
-    families around it.
-  - The rule counts whether or not its product still sells: an inactive
-    product's `exclusiveWithin` excludes its siblings like any other.
+    - `STORE`: every other advertised ASIN of the store.
+    - `FAMILY`: every other ASIN of the rule's ASIN's own family, not of the
+      families around it.
+    - The rule counts whether or not its product still sells: an inactive
+      product's `exclusiveWithin` excludes its siblings like any other.
 - **`comment`**: why the rule exists, in a few words.
 
 ## What a row may hold

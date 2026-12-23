@@ -6,9 +6,7 @@ export function resolveConnection(wsid: string): Effect.Effect<Workspace, Error>
 	return Effect.gen(function* () {
 		const config = yield* loadConfig();
 		if (config === null) {
-			return yield* Effect.fail(
-				new Error("Set DATABRILL_CONFIG; unscoped POSTGRES_URL mode is not supported"),
-			);
+			return yield* Effect.fail(new Error("Set DATABRILL_CONFIG; unscoped POSTGRES_URL mode is not supported"));
 		}
 		return yield* Effect.fromResult(resolveWorkspace(config, { wsid }));
 	});

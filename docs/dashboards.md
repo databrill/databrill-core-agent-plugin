@@ -39,7 +39,7 @@ Use MCP tools for curated metrics:
 - `loadSqp` for search share;
 - `loadRank` for BSR;
 - `loadTflInventory` for current or as-of TFL warehouse stock;
-- `inventoryPacing` for inventory action;
+- `loadInventory` for current Amazon stock, velocity, and runway;
 - `salesDropDiagnosis` for a driver summary.
 
 MCP calls can have different grains and freshness dates. Do not join rows merely

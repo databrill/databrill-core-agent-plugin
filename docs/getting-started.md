@@ -33,7 +33,7 @@ User- and organization-scoped connections have a limit of 12 workspaces by
 default; the configured limit may differ. If the scope exceeds it, connection
 startup fails. Ask Databrill for an organization-scoped URL if that
 organization fits the limit, otherwise a workspace-scoped URL. This also
-applies to the Cowork setup below.
+applies to the web and desktop setup below.
 
 In the VS Code extension, type `/plugins` in the prompt box to open **Manage
 plugins**, where you can add the marketplace by the URL in step 2 and install
@@ -64,7 +64,11 @@ four complete weeks. State the workspace and latest data date.
 On a workspace-scoped URL, `listWorkspaces` identifies the one active workspace.
 Data calls need no `wsid` argument: the URL fixes which workspace the answer covers.
 
-## Cowork
+## Claude on the web or desktop
+
+These steps are for claude.ai and for conversations in the Claude desktop app.
+Chat and Cowork are one experience there; if your account still shows them as
+separate options, the steps are the same.
 
 1. Open Customize → Plugins.
 2. Select **Add marketplace** and enter
@@ -72,7 +76,7 @@ Data calls need no `wsid` argument: the URL fixes which workspace the answer cov
 3. Install `databrill-core`.
 4. Leave the MCP URL empty, or enter the exact scoped URL supplied by Databrill.
 5. Connect the `core` server and finish the Databrill OAuth sign-in.
-6. Open a new Cowork task and use one of the verification prompts above.
+6. Start a new conversation and use one of the verification prompts above.
 
 If an organization administrator controls connectors, they must first add or
 approve the remote connector. Each user still signs in individually.
@@ -100,10 +104,14 @@ For more examples, see [Common questions](common-questions.md).
 
 In Claude Code in a terminal, run `/plugin` and use the Installed tab to update,
 disable, or uninstall the plugin; in the VS Code extension, type `/plugins` to
-enable or disable it; in the desktop app, use its plugin manager. In Cowork,
-use Customize → Plugins. Disabling or removing the plugin removes the packaged
-skills and connector declaration; it does not change your Databrill account
-permissions.
+enable or disable it; for Claude Code in the desktop app, use its plugin manager.
+
+In Claude on the web or desktop, use Customize → Plugins. To update, choose
+Add → Manage marketplaces and select **Check for updates**, or turn on **Sync
+automatically**.
+
+Disabling or removing the plugin removes the packaged skills and connector
+declaration; it does not change your Databrill account permissions.
 
 ## Troubleshooting
 
@@ -129,8 +137,8 @@ Changing the URL cannot grant access.
 
 ### Claude says a tool is unavailable
 
-Run `/mcp` in Claude Code or check the connector in Cowork. Reconnect if needed,
-then start a new session. Also check
+Run `/mcp` in Claude Code, or check the connector under Customize in Claude on
+the web or desktop. Reconnect if needed, then start a new session. Also check
 [What data the MCP returns](data-coverage.md): some database data does not yet
 have a dedicated MCP tool.
 
@@ -144,7 +152,8 @@ currency-conversion method.
 
 ## Official Claude references
 
-- [Use plugins in Cowork](https://claude.com/docs/cowork/guide/plugins)
+- [Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+- [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)
 - [Discover and install Claude Code plugins](https://code.claude.com/docs/en/discover-plugins)
 - [Claude Code in VS Code](https://code.claude.com/docs/en/vs-code)
 - [Claude Code in the desktop app](https://code.claude.com/docs/en/desktop)

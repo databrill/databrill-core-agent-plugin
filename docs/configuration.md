@@ -195,8 +195,8 @@ DATABRILL_CONFIG='./databrill.config.json' deno run --allow-env --allow-net --al
   bin/stdio.ts
 ```
 
-That developer workflow is not needed in Cowork and is not a client support
-prerequisite.
+That developer workflow is not needed for normal client use and is not a client
+support prerequisite.
 
 If you register this local server in Claude Code alongside the plugin, do not
 name it `core`: the skills refer to the plugin's server as `core`, so a second

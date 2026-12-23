@@ -2,7 +2,7 @@
 
 Every table and view Databrill declares for a client workspace, one file per table.
 
-Generated from the schema definitions in the Databrill monorepo. Do not edit anything in this folder by hand: rerun `cd services && deno task generate:agent-schema-docs` instead.
+Generated from the schema definitions in the Databrill monorepo. Do not edit anything in this folder by hand: rerun `cd services && bun run generate:agent-schema-docs` instead.
 
 Tenant schema version: `0.1.25`
 

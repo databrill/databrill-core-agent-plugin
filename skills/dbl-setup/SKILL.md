@@ -1,6 +1,6 @@
 ---
 name: dbl-setup
-description: Set up, configure, verify, or troubleshoot the Databrill plugin and hosted MCP connector in Claude Code or Cowork. Use when the user asks how to install Databrill, connect or authenticate the MCP, choose a workspace/org/user URL, use one versus many workspaces, install Deno, configure direct database access, update the plugin, or fix a missing/unauthorized connector.
+description: Set up, configure, verify, or troubleshoot the Databrill plugin and hosted MCP connector in Claude Code or in Claude on the web and desktop. Use when the user asks how to install Databrill, connect or authenticate the MCP, choose a workspace/org/user URL, use one versus many workspaces, install Deno, configure direct database access, update the plugin, or fix a missing/unauthorized connector.
 ---
 
 # Set up Databrill
