@@ -7,11 +7,42 @@ first — but it answers the questions that come up every time.
 
 ## Supplying query values
 
-Examples with `$1`, `$2`, and so on bind values through the [Deno helper's](deno.md)
-`scripts/query.ts --params` or the [n8n Postgres node's](n8n.md) Query Parameters field.
-MCP `executeSql` takes no bind parameters: replace each placeholder with a correctly
-quoted/escaped SQL literal before calling it. Use single quotes for strings and
-double an embedded apostrophe, for example `'O''Brien'`.
+`$1`, `$2`, and so on in an example stand for values. Every way of running a query
+takes the values beside the SQL, in the order of their numbers:
+
+- MCP `executeSql` and `writeSql`: `params`, a JSON array.
+- The [Deno helper](deno.md): `scripts/query.ts --params`, a JSON array.
+- The [n8n Postgres node](n8n.md): its Query Parameters field.
+
+In the MCP tools:
+
+- Send each value as it is, without quotes or escaping: `["O'Brien", 5, true, null]`.
+- Postgres reads text, numbers and booleans as it reads a quoted literal, and null is
+  SQL `NULL`. Where the statement leaves the type open, cast the placeholder: `$1::date`.
+- A list goes to an array parameter, as in `"asin" = ANY($1)`, or to a JSON one. An
+  object goes to a JSON one. For any other type the call is refused.
+- Send a whole number of more than 15 digits as text, because a JSON number that long
+  can lose digits.
+- Number the placeholders from `$1` without gaps and send one entry for each: Postgres
+  refuses a missing entry and an unused one.
+- Quoted literals in the SQL work too: use single quotes and double an embedded
+  apostrophe, for example `'O''Brien'`.
+
+A list of objects carries many rows in one parameter:
+
+```sql
+INSERT INTO "brand_config_amazon_family" ("family", "label")
+SELECT r."family", r."label"
+FROM jsonb_to_recordset($1) AS r("family" text, "label" text)
+ON CONFLICT ("family") DO UPDATE SET "label" = EXCLUDED."label", "updatedAt" = now()
+RETURNING "family";
+```
+
+Its `params`, where the outer list is `params` itself and the inner one is `$1`:
+
+```json
+[[{ "family": "WIDGET_PRESS", "label": "Widget Press" }, { "family": "MUG_KIDS", "label": "Kids' mug" }]]
+```
 
 ## Quoting
 

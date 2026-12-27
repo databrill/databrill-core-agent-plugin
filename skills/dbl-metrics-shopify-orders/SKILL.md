@@ -62,8 +62,9 @@ what was originally ordered. Say which you used.
 Line-item money is **shopMoney only** — there is no presentment pair.
 `discountedTotalAmount` is after line discounts, `originalTotalAmount` before.
 
-In the queries below, replace `<shopId>`, `'<start>'` and `'<end>'` with literal values: `executeSql`
-takes no bind parameters.
+In the queries below, put `$1`, `$2`, … in place of `<shopId>`, `'<start>'` and `'<end>'`, numbered
+from `$1` in each query, and send the values in `params` of `executeSql`; or replace them with
+literal values.
 
 ```sql
 SELECT li."sku", li."title",

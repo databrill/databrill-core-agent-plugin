@@ -21,12 +21,16 @@ tables is `dbl-db`'s job.
 
 ## Call
 
-`writeSql` takes two parameters:
+`writeSql` takes three parameters:
 
 - **`sql`** (required) — **exactly one statement.** Stacked statements are
   rejected by Postgres, so a semicolon-separated batch fails as a whole. Write
   many rows in one call with a multi-row `VALUES` list, not with several
   statements.
+- **`params`** (optional) — a JSON array with one entry per `$1`, `$2`, … in
+  `sql`. Send each value as it is: an apostrophe or a JSON object for `data`
+  needs no escaping. A list of objects can carry many rows in one entry;
+  `${CLAUDE_PLUGIN_ROOT}/docs/sql-reference.md` shows it.
 - **`wsid`** (required on a user- or organization-scoped connector) — the
   workspace to write to, as a string. No tool ever infers it, not even when the
   connector reaches exactly one workspace; omitting it is refused with `Pass

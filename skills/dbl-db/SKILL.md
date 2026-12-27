@@ -54,8 +54,8 @@ For any `shopify_*` table, read
 money columns, refresh markers and sparse report days each produce a plausible
 wrong number rather than an error.
 
-Do not guess columns. `executeSql` takes no bind parameters, so an ad-hoc query
-carries its values as quoted literals; the `$1` rule above is for saved scripts.
+Do not guess columns. Send an ad-hoc query's values in `executeSql`'s `params`, one
+entry per `$1`, `$2`, …, rather than quoting them into the SQL.
 Do not use database data from one workspace to answer for another. Do not
 average rates or monetary ratios across rows; aggregate their numerators and
 denominators. Do not claim that a declared table is populated without checking

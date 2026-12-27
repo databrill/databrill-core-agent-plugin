@@ -64,10 +64,10 @@ Use `a."family"` alone when you only need the key; join
 `COALESCE(a."locationToFamily"->>'<country code>', a."family")`.
 
 When a customer discontinues an ASIN, record the time and copy its family to
-`familyHistorical` in a single update. `writeSql` takes no bind parameters: write
-the discontinuation time, ASIN and update time as quoted literals in place of
-`$1`, `$2` and `$3`, using UTC timestamps. The condition makes a repeated update
-preserve the recorded family and time.
+`familyHistorical` in a single update. Send it through `writeSql` with `params`
+holding the discontinuation time, the ASIN and the update time, in that order. Give
+both times in UTC with the offset written, as in `2026-01-31T00:00:00Z`. The
+condition makes a repeated update preserve the recorded family and time.
 
 ```sql
 UPDATE "brand_config_amazon_asin"

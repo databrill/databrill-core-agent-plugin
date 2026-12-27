@@ -23,11 +23,12 @@ that classify a term, and the reads that steps 1 to 4 run.
 On user- and organization-scoped connectors, call `listWorkspaces` and pass the
 selected `wsid` to every call. Never infer it from a result with one entry.
 
-- **`executeSql`** — one read-only statement. It takes no bind parameters, so
-  the store's values are quoted literals in the SQL, with every `'` inside a
-  value doubled (`'Kid''s mug'`). Pass `limit: 1000` when a
-  query's `LIMIT` is above the default of 500 rows.
-- **`writeSql`** — `sql`, exactly one statement, and `wsid`. It is announced
+- **`executeSql`** — one read-only statement. Send the store's values in
+  `params`, one entry per `$1`, `$2`, … in the SQL, which needs no escaping. A
+  quoted literal works too, with every `'` inside it doubled (`'Kid''s mug'`).
+  Pass `limit: 1000` when a query's `LIMIT` is above the default of 500 rows.
+- **`writeSql`** — `sql`, exactly one statement, optional `params` as for
+  `executeSql`, and `wsid`. It is announced
   only on a read-write connector session. Each call runs in one transaction
   under a 15-second timeout, so split a large rule set over several calls.
 

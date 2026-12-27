@@ -25,7 +25,8 @@ added quotes.
 ### `executeSql`
 
 Runs one read-only SQL statement after discovery with `listTables` and
-`describeTable`. Results default to 500 rows, with a maximum of 1000, a 2 MiB
+`describeTable`. Values go in `params`, one entry per `$1`, `$2`, … in the
+statement. Results default to 500 rows, with a maximum of 1000, a 2 MiB
 compact JSON result cap and a 15-second statement timeout. Check the result's
 truncation metadata. SQL applies no curated metric logic: attribution,
 marketplace grain and report deduplication remain the query author's
@@ -34,6 +35,7 @@ responsibility.
 ### `writeSql`
 
 Runs one statement against granted `brand_config_*` configuration tables.
+Values go in `params`, one entry per `$1`, `$2`, … in the statement.
 It requires a `/rw` session and existing write authority; selecting the mode
 grants no permission. Pipeline data tables are not writable through this tool.
 Result caps limit only the response, not the committed write, and do not undo

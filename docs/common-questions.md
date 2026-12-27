@@ -279,10 +279,8 @@ Database path: inspect `wmt_orders_v3__Order`, `wmt_orders_v3__OrderLine`, and
 5. Write one bounded, read-only query with double-quoted identifiers and
    supply values according to the execution path:
 
-    - MCP `executeSql` takes no bind parameters. Put values in the SQL as correctly
-      quoted/escaped literals; replace `$1`, `$2`, and so on in reference examples
-      with those literals before calling it. Use single quotes for strings and
-      double an embedded apostrophe, for example `'O''Brien'`.
+    - MCP `executeSql` takes them in `params`, a JSON array whose first entry is `$1`.
+      The values need no quoting or escaping. Quoted literals in the SQL work too.
     - The Deno helper binds `$1`, `$2`, and so on through `scripts/query.ts --params`.
     - The n8n Postgres node binds them through its Query Parameters field.
 

@@ -287,8 +287,9 @@ positive that covers its word lifts it on every ASIN of the store.
 ## The reads
 
 Every read runs through `executeSql`, one statement per call. Replace
-`<merchantId>` and `<marketplaceId>` with the store's values as quoted literals:
-`executeSql` takes no bind parameters.
+`'<merchantId>'` and `'<marketplaceId>'`, quotes included, by `$1` and `$2` and send
+the store's two values in `params`, or write the values into the SQL as quoted
+literals.
 
 ### The stores
 

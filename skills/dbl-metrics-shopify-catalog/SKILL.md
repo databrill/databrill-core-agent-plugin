@@ -76,8 +76,8 @@ and, where the merchant uses one scheme, with Amazon seller SKUs.
 Check before relying on it — a null or duplicate SKU breaks a cross-source join
 silently:
 
-In the queries below, replace `<shopId>` with the literal shop id: `executeSql` takes no bind
-parameters.
+In the queries below, put `$1` in place of `<shopId>` and send the shop id in `params` of
+`executeSql`; or replace it with the literal shop id.
 
 ```sql
 SELECT COUNT(*) AS "variants",
