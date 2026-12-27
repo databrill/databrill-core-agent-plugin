@@ -66,8 +66,8 @@ Question: How many orders did we receive by SKU/day/status?
 
 Database path: query `amazon_orders_by_day_and_sku` when its grain fits, or the
 `amzspapi_orders_v0__Order` and `amzspapi_orders_v0__OrderItem` tables for order
-detail. First inspect the live catalog, because the exact source coverage and
-status fields matter.
+detail. First inspect the catalog of the selected database, because the exact
+source coverage and status fields matter.
 
 ## Search and rank
 
@@ -273,7 +273,8 @@ Database path: inspect `wmt_orders_v3__Order`, `wmt_orders_v3__OrderLine`, and
    group's `index.tsv` for the channel in question, then the YAML of the tables
    you pick — keeping in mind that a workspace may also hold rollups the
    declared schema does not list.
-4. Inspect exact live column names and types with `describeTable`; never guess.
+4. Inspect the exact column names and types in the selected database with
+   `describeTable`; never guess.
    [SQL quick reference](sql-reference.md) has the ones that differ per relation.
 5. Write one bounded, read-only query with double-quoted identifiers and
    supply values according to the execution path:

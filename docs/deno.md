@@ -1,8 +1,8 @@
 # Install Deno and run the database helpers
 
 Deno is optional. The hosted MCP works without it. Install Deno only when you
-have been given a direct read-only database credential and need an off-menu
-query, CSV export, or live schema inspection.
+have been given a direct read-only database credential and need to run an
+off-menu query, export a CSV file, or inspect the schema of the selected database.
 
 ## Install
 
@@ -47,7 +47,7 @@ Databrill-provisioned read-only `w{wsid}_ro` database user. Avoid shell history 
 long-lived password; use your operating system's secret manager or an ignored
 environment file where possible.
 
-## Discover the live schema
+## Discover the schema of the selected database
 
 From the plugin directory:
 
@@ -106,10 +106,11 @@ Pass parameters as a JSON array: `$1` uses the first entry,
 deno run --allow-env --allow-read --allow-net scripts/query.ts --wsid 100000001 --params '["US"]' query-country.sql
 ```
 
-The helper accepts one read-only statement beginning with `SELECT`, `WITH`,
-`EXPLAIN`, `SHOW`, `TABLE`, or `VALUES`. It rejects modifying keywords and also
-opens a read-only transaction. Always double-quote Databrill relation and column
-identifiers; many names contain uppercase letters.
+The helper accepts one statement beginning with `SELECT`, `WITH`, `EXPLAIN`,
+`SHOW`, `TABLE`, or `VALUES`; PostgreSQL refuses a file that holds a second one.
+The statement runs in a read-only transaction that is always rolled back. Always
+double-quote Databrill relation and column identifiers; many names contain
+uppercase letters.
 
 ## Permissions
 

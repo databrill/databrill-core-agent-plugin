@@ -37,7 +37,7 @@ If the credential's search path is correct, queries can use
 `"public"."amazon_sales_and_traffic"` or `"w100000001"."..."` using the schema
 Databrill supplied. Never guess or reuse another client's wsid.
 
-## Discover live relations and columns
+## Discover the tables, views and columns in the configured schema
 
 ```sql
 SELECT
@@ -67,7 +67,8 @@ string interpolation in the SQL.
 
 ## Example: a parameterized date/store report
 
-First inspect the view in the live schema and adapt only to columns that exist.
+First inspect the view in the configured schema and adapt only to columns that
+exist.
 The safe workflow shape is:
 
 1. Schedule Trigger or Form Trigger.

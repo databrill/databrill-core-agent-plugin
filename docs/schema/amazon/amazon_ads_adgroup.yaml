@@ -14,14 +14,14 @@ columns: |
   name	TEXT	Fresher of Export/stream ad group name
   delivery_status	TEXT	Export-only serving status
   delivery_reasons	JSONB	Export-only delivery reasons (JSONB)
-  bid	NUMERIC
+  bid	JSONB
   creative_type	TEXT
   optimization	JSONB
   creation_date_time	TIMESTAMPTZ
   last_updated_date_time	TIMESTAMPTZ	Newest lastUpdatedDateTime across Export and stream
   export_last_updated_date_time	TIMESTAMPTZ
   stream_last_updated_date_time	TIMESTAMPTZ
-  stream_version	NUMERIC	Latest stream snapshot version (null: no stream row)
+  stream_version	INTEGER	Latest stream snapshot version (null: no stream row)
 definition: |
   SELECT
     COALESCE(e."merchantId", s."advertiser_id") AS merchant_id,

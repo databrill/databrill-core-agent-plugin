@@ -14,8 +14,8 @@ columns: |
   delivery_status	TEXT	Export-only serving status
   delivery_reasons	JSONB	Export-only delivery reasons (JSONB)
   portfolio_id	TEXT
-  start_date	TEXT
-  end_date	TEXT
+  start_date	DATE
+  end_date	DATE
   budget_caps	JSONB	Export budget caps (JSONB)
   optimization	JSONB
   targeting_settings	TEXT
@@ -27,7 +27,7 @@ columns: |
   last_updated_date_time	TIMESTAMPTZ	Newest lastUpdatedDateTime across Export and stream
   export_last_updated_date_time	TIMESTAMPTZ
   stream_last_updated_date_time	TIMESTAMPTZ
-  stream_version	NUMERIC	Latest stream snapshot version (null: no stream row)
+  stream_version	INTEGER	Latest stream snapshot version (null: no stream row)
 definition: |
   SELECT
     COALESCE(e."merchantId", s."advertiser_id") AS merchant_id,

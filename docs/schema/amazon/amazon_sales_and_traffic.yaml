@@ -7,7 +7,7 @@ columns: |
   name	type
   merchant_id	TEXT
   marketplace_id	TEXT
-  date	TEXT
+  date	DATE
   sku	TEXT
   parent_asin	TEXT
   child_asin	TEXT

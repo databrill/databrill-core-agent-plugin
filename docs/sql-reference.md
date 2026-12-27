@@ -1,9 +1,9 @@
 # SQL quick reference
 
 Read this before writing SQL against a client database. Every rule below cost a
-failed query in testing. It does not replace inspecting the live schema — run
-`listTables` / `describeTable` (or `scripts/catalog.ts`) first — but it answers
-the questions that come up every time.
+failed query in testing. It does not replace inspecting the schema of the
+selected database — run `listTables` / `describeTable` (or `scripts/catalog.ts`)
+first — but it answers the questions that come up every time.
 
 ## Supplying query values
 

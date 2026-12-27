@@ -33,7 +33,7 @@ loadAds({ stores: "US", when: "P4W", groupBy: "family", derived: true })
 loadTraffic({ stores: "US", when: "P8W", groupBy: "family", products: "Garlic_Press" })
 ```
 
-## In SQL, the mapping lives in `brand_config_*`
+## In SQL, the mapping is in `brand_config_*`
 
 - `brand_config_amazon_asin` — one row per ASIN: `asin`, `family`, `msku`,
   `labelInFamily`, `labelStandalone`, and a `locationToFamily` JSONB override for

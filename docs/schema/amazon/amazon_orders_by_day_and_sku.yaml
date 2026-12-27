@@ -6,16 +6,16 @@ description: "Daily order-item totals per SKU from amzspapi_orders_v0__OrderItem
 columns: |
   name	type	nullable
   time_unit	TEXT
-  local_date_first	TEXT
-  local_date_last	TEXT
+  local_date_first	DATE
+  local_date_last	DATE
   merchant_id	TEXT
   marketplace_id	TEXT
   sku	TEXT
   asin	TEXT	true
   currency	TEXT	true
-  order_count	INTEGER
-  total_quantity_ordered	INTEGER	true
-  total_quantity_shipped	INTEGER	true
+  order_count	BIGINT
+  total_quantity_ordered	BIGINT	true
+  total_quantity_shipped	BIGINT	true
   total_price	NUMERIC	true
   total_tax	NUMERIC	true
   total_promo	NUMERIC	true

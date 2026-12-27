@@ -128,7 +128,7 @@ and call the result a daily sales report.
 
 ## Trap 7: freshness columns are not interchangeable
 
-Three different conventions live in this schema:
+This schema uses three different conventions:
 
 - `shopifyCreatedAt` / `shopifyUpdatedAt` — **Shopify's** instants. Prefixed so
   they cannot be confused with our own bookkeeping. `shopifyUpdatedAt` is
