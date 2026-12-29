@@ -92,9 +92,169 @@ On a read-only session the write tools are not listed at all. So "the write tool
 is missing" is a statement about the URL, not about permissions or about the
 plugin version, and calling such a tool by hand on a read-only session is refused
 anyway. Writing configuration is what these tools are for; the skills that use
-them are `dbl-brand-config` and `dbl-search-intent`. The spend aims
-(`brand_config_amazon_spend_aim`) are written with `writeSql` directly or from the
-Harvest & negate page of the PPC dashboard.
+them are `dbl-brand-config` and `dbl-search-intent`. The spend aims, and the
+settings, notes and history of the Harvest & negate page of the PPC dashboard, are
+written with `writeSql` directly or from that page, as the next section says.
+
+## Harvest and negate settings, notes and history
+
+The Harvest & negate page of the PPC dashboard proposes search terms to promote to
+an exact target (a harvest) and negative exacts to add. Four tables of a workspace
+steer it or record what was decided. The page writes them, and so can an agent on a
+read-write session, with `writeSql`:
+
+- `brand_config_amazon_spend_aim`: what the ad spend of the store, a campaign, an ad
+  group or a target is meant to achieve;
+- `brand_config_amazon_harvest_negate_rule`: the settings below;
+- `brand_config_amazon_note`: notes about a campaign, an ad group, a search term, a
+  product family or an ASIN;
+- `brand_config_history`: the changes to the first two. Nothing is calculated from
+  it; the page only shows it.
+
+### The settings
+
+A setting has an `effect`, and the effect decides what the other key columns hold:
+
+- `DO_NOT_HARVEST`: one search term that is not proposed as a harvest.
+    - `adProduct`: `SP` or `SB`
+    - `level` and `entityId`: `STORE` and `*`, `FAMILY` and the family, or `ASIN` and
+      the ASIN in upper case
+    - `pattern`: the search term
+- `DO_NOT_NEGATE`: one search term that no negative is proposed for in one campaign.
+    - `adProduct`: `*`
+    - `level` and `entityId`: `CAMPAIGN` and the campaign id
+    - `pattern`: the search term
+
+Both also cover the close variants of their term. A family covers the families within
+it: `Mug` covers `Mug:Travel`.
+
+The database checks none of these values. The page leaves out a row that it cannot use
+and lists it with its problems, so look there after writing.
+
+### One statement for a change and its history
+
+Every change to a setting or a spend aim is one statement that writes the
+`brand_config_history` row too, so that neither is stored without the other. Set
+`source` to `AGENT`, and ask the user for the name to store as `authorName`. Say why in
+the setting's own `comment`; the history's `comment` is for what belongs to this change
+alone. One returned `id` means that the change and its history row are stored.
+
+Set a setting, or change its comment:
+
+```sql
+WITH "old" AS (
+  SELECT to_jsonb(r) AS "row" FROM "brand_config_amazon_harvest_negate_rule" r
+  WHERE "merchantId" = '<merchantId>' AND "marketplaceId" = '<marketplaceId>'
+    AND "effect" = 'DO_NOT_HARVEST' AND "adProduct" = 'SP'
+    AND "level" = 'FAMILY' AND "entityId" = 'Mug' AND "pattern" = 'travel mug'
+), "new" AS (
+  INSERT INTO "brand_config_amazon_harvest_negate_rule"
+    ("merchantId", "marketplaceId", "effect", "adProduct", "level", "entityId", "pattern", "comment")
+  VALUES
+    ('<merchantId>', '<marketplaceId>', 'DO_NOT_HARVEST', 'SP', 'FAMILY', 'Mug', 'travel mug', '<why>')
+  ON CONFLICT ("merchantId", "marketplaceId", "effect", "adProduct", "level", "entityId", "pattern")
+  DO UPDATE SET "comment" = EXCLUDED."comment", "updatedAt" = now()
+  RETURNING *
+)
+INSERT INTO "brand_config_history"
+  ("tableName", "changeType", "rowKey", "oldRow", "newRow", "source", "authorName", "comment")
+SELECT 'brand_config_amazon_harvest_negate_rule', 'SET',
+  jsonb_build_object('merchantId', n."merchantId", 'marketplaceId', n."marketplaceId",
+    'effect', n."effect", 'adProduct', n."adProduct", 'level', n."level",
+    'entityId', n."entityId", 'pattern', n."pattern"),
+  (SELECT "row" FROM "old"), to_jsonb(n), 'AGENT', '<author>', NULL
+FROM "new" n
+RETURNING "id"
+```
+
+Remove a setting. No row back means that nothing had this key, and nothing was
+written:
+
+```sql
+WITH "gone" AS (
+  DELETE FROM "brand_config_amazon_harvest_negate_rule"
+  WHERE "merchantId" = '<merchantId>' AND "marketplaceId" = '<marketplaceId>'
+    AND "effect" = 'DO_NOT_HARVEST' AND "adProduct" = 'SP'
+    AND "level" = 'FAMILY' AND "entityId" = 'Mug' AND "pattern" = 'travel mug'
+  RETURNING *
+)
+INSERT INTO "brand_config_history"
+  ("tableName", "changeType", "rowKey", "oldRow", "source", "authorName", "comment")
+SELECT 'brand_config_amazon_harvest_negate_rule', 'REMOVED',
+  jsonb_build_object('merchantId', g."merchantId", 'marketplaceId', g."marketplaceId",
+    'effect', g."effect", 'adProduct', g."adProduct", 'level', g."level",
+    'entityId', g."entityId", 'pattern', g."pattern"),
+  to_jsonb(g), 'AGENT', '<author>', '<why>'
+FROM "gone" g
+RETURNING "id"
+```
+
+Set a spend aim, here a campaign's. `subjectType` `NONE` with an empty `subject` is
+everything the campaign serves:
+
+```sql
+WITH "old" AS (
+  SELECT to_jsonb(a) AS "row" FROM "brand_config_amazon_spend_aim" a
+  WHERE "merchantId" = '<merchantId>' AND "marketplaceId" = '<marketplaceId>'
+    AND "level" = 'CAMPAIGN' AND "entityId" = '<campaignId>'
+    AND "subjectType" = 'NONE' AND "subject" = ''
+), "new" AS (
+  INSERT INTO "brand_config_amazon_spend_aim"
+    ("merchantId", "marketplaceId", "level", "entityId", "subjectType", "subject", "aimType", "data", "comment")
+  VALUES
+    ('<merchantId>', '<marketplaceId>', 'CAMPAIGN', '<campaignId>', 'NONE', '', 'BREAKEVEN', NULL, '<why>')
+  ON CONFLICT ("merchantId", "marketplaceId", "level", "entityId", "subjectType", "subject")
+  DO UPDATE SET "aimType" = EXCLUDED."aimType", "data" = EXCLUDED."data",
+    "comment" = EXCLUDED."comment", "updatedAt" = now()
+  RETURNING *
+)
+INSERT INTO "brand_config_history"
+  ("tableName", "changeType", "rowKey", "oldRow", "newRow", "source", "authorName", "comment")
+SELECT 'brand_config_amazon_spend_aim', 'SET',
+  jsonb_build_object('merchantId', n."merchantId", 'marketplaceId', n."marketplaceId",
+    'level', n."level", 'entityId', n."entityId",
+    'subjectType', n."subjectType", 'subject', n."subject"),
+  (SELECT "row" FROM "old"), to_jsonb(n), 'AGENT', '<author>', NULL
+FROM "new" n
+RETURNING "id"
+```
+
+Remove a spend aim:
+
+```sql
+WITH "gone" AS (
+  DELETE FROM "brand_config_amazon_spend_aim"
+  WHERE "merchantId" = '<merchantId>' AND "marketplaceId" = '<marketplaceId>'
+    AND "level" = 'CAMPAIGN' AND "entityId" = '<campaignId>'
+    AND "subjectType" = 'NONE' AND "subject" = ''
+  RETURNING *
+)
+INSERT INTO "brand_config_history"
+  ("tableName", "changeType", "rowKey", "oldRow", "source", "authorName", "comment")
+SELECT 'brand_config_amazon_spend_aim', 'REMOVED',
+  jsonb_build_object('merchantId', g."merchantId", 'marketplaceId', g."marketplaceId",
+    'level', g."level", 'entityId', g."entityId",
+    'subjectType', g."subjectType", 'subject', g."subject"),
+  to_jsonb(g), 'AGENT', '<author>', '<why>'
+FROM "gone" g
+RETURNING "id"
+```
+
+### Notes
+
+A note is its own record, so it is a plain `INSERT` without a history row. `noteType` is
+`NOTE`, which needs a `text`, or `HARVESTED` or `NEGATED` for a term that was promoted or
+negated in Amazon. `noteDate` is the date the note is about. Set at least one of
+`campaignId`, `adGroupId`, `searchTerm`, `family` and `asin`. An agent may also correct
+or delete a note; the page cannot.
+
+```sql
+INSERT INTO "brand_config_amazon_note"
+  ("merchantId", "marketplaceId", "noteType", "noteDate", "text", "searchTerm", "family", "source", "authorName")
+VALUES
+  ('<merchantId>', '<marketplaceId>', 'NOTE', '<YYYY-MM-DD>', '<text>', 'travel mug', 'Mug', 'AGENT', '<author>')
+RETURNING "id"
+```
 
 ## Multi-workspace query rules
 

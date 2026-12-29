@@ -1,0 +1,22 @@
+name: "brand_config_history"
+kind: "table"
+access: "readwrite"
+category: "Brand ontology and product configuration"
+description: "Changes to the customer-editable brand_config_* tables, one row per change: the row before and after, who changed it, when and why. For display only: nothing is calculated from it, and old rows may be deleted. A change made with SQL is in it only when its writer inserted it."
+primaryKey:
+  - "id"
+columns: |
+  name	type	nullable	default	identity	description
+  id	BIGINT			BY DEFAULT START 1 INCREMENT 1	Assigned by the database, ascending
+  createdAt	TIMESTAMPTZ		now()		When the change was made
+  tableName	TEXT				The brand_config_* table whose row changed, for example brand_config_amazon_spend_aim
+  changeType	TEXT				SET | REMOVED. SET: the row was added or changed. REMOVED: it was deleted
+  rowKey	JSONB				The primary key of the changed row, every key column by name, for example {"merchantId": "…", "marketplaceId": "…", …}. It also says which store the change is about
+  oldRow	JSONB	true			The whole row before the change; null when there was none
+  newRow	JSONB	true			The whole row after the change; null when it was removed
+  source	TEXT				PAGE | AGENT. PAGE: changed in the dashboard. AGENT: changed by an agent with SQL
+  authorId	TEXT	true			The author's Databrill user id; null when an agent does not know it
+  authorName	TEXT				The author's name; for an agent, the person it states it acts for
+  authorEmail	TEXT	true			The author's email address
+  comment	TEXT	true			A remark about the change itself, such as why a row was removed. The changed row's own comment is in newRow
+  figures	JSONB	true			The figures on screen when the change was made: adProduct, dateFirst, dateLast, clicks, orders, spend, sales, crMean, crLow, crHigh, neededCr, expectedNetProfit, percentile, minOrders, bufferDays, targetAcosSp and targetAcosSb; percentages are 0 to 100

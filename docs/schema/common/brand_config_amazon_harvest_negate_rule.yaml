@@ -1,0 +1,25 @@
+name: "brand_config_amazon_harvest_negate_rule"
+kind: "table"
+access: "readwrite"
+category: "Brand ontology and product configuration"
+description: "Customer-editable settings of one Amazon store (merchant and marketplace) that suppress proposals of the Harvest & negate page of the PPC dashboard: search terms not to harvest, and search terms not to negate in one campaign. The settings that apply now, edited in place; brand_config_history has their changes. The page lists a row it cannot use with its problem, and the row has no effect."
+primaryKey:
+  - "merchantId"
+  - "marketplaceId"
+  - "effect"
+  - "adProduct"
+  - "level"
+  - "entityId"
+  - "pattern"
+columns: |
+  name	type	nullable	default	description
+  merchantId	TEXT			Amazon merchant (seller) id of the store
+  marketplaceId	TEXT			Amazon marketplace id of the store
+  effect	TEXT			DO_NOT_HARVEST | DO_NOT_NEGATE. DO_NOT_HARVEST: the search term is not proposed as a harvest. DO_NOT_NEGATE: no negative is proposed for the search term in one campaign
+  adProduct	TEXT			SP (Sponsored Products) or SB (Sponsored Brands) for DO_NOT_HARVEST; * for DO_NOT_NEGATE, whose campaign has one
+  level	TEXT			What the setting applies to: STORE | FAMILY | ASIN for DO_NOT_HARVEST; CAMPAIGN for DO_NOT_NEGATE
+  entityId	TEXT			* for STORE; the product family for FAMILY, which covers the families within it (Mug covers Mug:Travel); the advertised ASIN in upper case for ASIN; the campaignId of amzadapi_exports_v1__campaign for CAMPAIGN
+  pattern	TEXT			One search term, compared by its close-variant form, so one spelling covers the others
+  createdAt	TIMESTAMPTZ		now()
+  updatedAt	TIMESTAMPTZ		now()
+  comment	TEXT	true		Why the setting was made, in a few words

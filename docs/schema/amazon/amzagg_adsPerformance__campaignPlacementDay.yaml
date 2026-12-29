@@ -107,6 +107,10 @@ columns: |
   invalidClicks	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.invalidClicks.
   invalidImpressions	INTEGER	true	Amazon Marketing Stream ads-performance-v1 field metric.invalidImpressions.
   longTermSales	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSales.
+  longTermSales30d	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSales30d.
+  longTermSales60d	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSales60d.
+  longTermSales90d	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSales90d.
+  longTermSales180d	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSales180d.
   longTermSalesNewToBrandAddToCart	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandAddToCart.
   longTermSalesNewToBrandBrandedSearches	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandBrandedSearches.
   longTermSalesNewToBrandDetailPageViews	DOUBLE PRECISION	true	Amazon Marketing Stream ads-performance-v1 field metric.longTermSalesNewToBrandDetailPageViews.

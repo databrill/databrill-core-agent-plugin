@@ -11,13 +11,19 @@ metadata:
 
 Write with the **`core`** MCP server's **`writeSql`** tool. It is the only write
 path in this plugin, it is announced only on a read-write connector session, and
-it reaches the ten customer-editable `brand_config_*` tables and nothing else.
+it reaches the thirteen customer-editable `brand_config_*` tables and nothing
+else.
 This skill edits seven of them; the search-term categories and rules
 (`brand_config_amazon_search_term_category`, `brand_config_amazon_search_term_rule`)
-are `dbl-search-intent`'s. The spend aims (`brand_config_amazon_spend_aim`) are
-written with `writeSql` directly or from the Harvest & negate page of the PPC
-dashboard. Reading these same
-tables is `dbl-db`'s job.
+are `dbl-search-intent`'s. The spend aims (`brand_config_amazon_spend_aim`), the
+settings of the Harvest & negate page of the PPC dashboard
+(`brand_config_amazon_harvest_negate_rule`), its notes
+(`brand_config_amazon_note`) and the history of changes (`brand_config_history`)
+are written with `writeSql` directly or from that page. A change to a spend aim or
+a setting is one statement that writes its history row too; read
+"Harvest and negate settings, notes and history" in
+`${CLAUDE_PLUGIN_ROOT}/docs/configuration.md` before writing one. Reading these
+same tables is `dbl-db`'s job.
 
 ## Call
 
