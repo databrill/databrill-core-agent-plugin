@@ -163,8 +163,8 @@ async function main(): Promise<void> {
 		await sql
 			.begin("read only", async (transaction) => {
 				// `.cursor` selects the extended protocol, in which PostgreSQL refuses a second statement; without it,
-				// postgres.js runs every statement of a text that has no parameters. A row limit of 0 means no limit, so the
-				// promise resolves with all rows. The callback would miss those of `EXPLAIN` and `SHOW`.
+				// postgres.js runs every statement of a text that has no parameters. A row limit of 0 means no limit, and the
+				// promise resolves with all rows.
 				rows = Array.from(await transaction.unsafe(statement, [...args.params]).cursor(0, () => {}));
 				// A read-only transaction still lets `EXPLAIN ANALYZE` create a table from a query. The rollback undoes it.
 				throw ROLL_BACK;

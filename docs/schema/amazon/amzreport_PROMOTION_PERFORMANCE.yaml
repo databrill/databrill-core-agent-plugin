@@ -2,22 +2,27 @@ name: "amzreport_PROMOTION_PERFORMANCE"
 kind: "table"
 access: "read"
 category: "Amazon reports"
-description: "Promotion performance from GET_PROMOTION_PERFORMANCE_REPORT, one row per (merchant, marketplace, promotion): glance views, units sold and revenue, per-product metrics in includedProducts, and a derived asins lookup array. lastUpdatedDateTime can move long after the promotion ends."
+description: "Promotion performance from GET_PROMOTION_PERFORMANCE_REPORT, one row per (merchant, marketplace, promotion): glance views, units sold and revenue, the funding of an Amazon Vendor promotion, per-product metrics in includedProducts, and a derived asins lookup array. NULL, or an absent key in includedProducts, means the value is unknown, not zero. lastUpdatedDateTime can move long after the promotion ends."
 primaryKey:
   - "merchantId"
   - "marketplaceId"
   - "promotionId"
 columns: |
-  name	type
+  name	type	nullable	description
   merchantId	TEXT
   marketplaceId	TEXT
   promotionId	TEXT
   createdAt	TIMESTAMPTZ
   updatedAt	TIMESTAMPTZ
+  promotionsApiMappingId	TEXT	true	The promotion's identifier in Amazon's Promotions API
   promotionName	TEXT
+  vendorCode	TEXT	true	Amazon Vendor code; NULL for a seller's promotion
+  fundingAgreementId	TEXT	true	The Amazon Vendor's funding agreement; NULL for a seller's promotion
+  amountSpent	DOUBLE PRECISION	true	Total funding provided across all products of the promotion; NULL for a seller's promotion
+  amountSpentCurrencyCode	TEXT	true
   type	TEXT
   status	TEXT
-  glanceViews	INTEGER
+  glanceViews	INTEGER	true
   unitsSold	INTEGER
   revenue	DOUBLE PRECISION
   revenueCurrencyCode	TEXT

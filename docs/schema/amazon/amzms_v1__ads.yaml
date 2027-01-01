@@ -2,7 +2,7 @@ name: "amzms_v1__ads"
 kind: "table"
 access: "read"
 category: "Amazon Marketing Stream"
-description: "Latest Amazon Marketing Stream state of one ad, per (advertiser, marketplace, ad). Newest-version-wins current state, not a change log. Ads carry no name on the stream; Sponsored Products ads identify their product by asin or sku inside doc."
+description: "Latest Amazon Marketing Stream state of one ad, per (advertiser, marketplace, ad). Newest-version-wins current state, not a change log. An ad's product is the asin or sku inside doc. Only Sponsored Brands ads have a name there, and no ad has its creative."
 primaryKey:
   - "advertiser_id"
   - "marketplace_id"

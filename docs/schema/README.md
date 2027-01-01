@@ -4,11 +4,11 @@ Every table and view Databrill declares for a client workspace, one file per tab
 
 Generated from the schema definitions in the Databrill monorepo. Do not edit anything in this folder by hand: rerun `cd services && bun run generate:agent-schema-docs` instead.
 
-Tenant schema version: `0.1.26`
+Tenant schema version: `0.1.27`
 
 ## Groups
 
-- `amazon/` — 121 tables, 9 views
+- `amazon/` — 122 tables, 9 views
 - `walmart/` — 4 tables, 0 views
 - `shopify/` — 12 tables, 0 views
 - `tfl/` — 12 tables, 0 views

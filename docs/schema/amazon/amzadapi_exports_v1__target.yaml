@@ -22,7 +22,7 @@ columns: |
   targetDetails	JSONB		Target details configuration (JSONB)
   targetType	TEXT		Target type: AUTO, KEYWORD, PRODUCT, PRODUCT_AUDIENCE, PRODUCT_CATEGORY
   targetLevel	TEXT		Target level: AD_GROUP, CAMPAIGN
-  deliveryStatus	TEXT		Delivery status: DELIVERING, NOT_DELIVERING
+  deliveryStatus	TEXT	true	Delivery status: DELIVERING, NOT_DELIVERING; NULL when Amazon reports none
   deliveryReasons	JSONB	true	Delivery reasons array (e.g., CAMPAIGN_PAUSED) (JSONB)
   adGroupId	TEXT	true	Amazon advertising ad group ID
   bid	JSONB	true	Bid configuration: bid amount and currency code (JSONB)

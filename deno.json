@@ -2,6 +2,6 @@
 	"lock": false,
 	"imports": {
 		"effect": "npm:effect@4.1.7",
-		"postgres": "npm:postgres@3.4.11"
+		"postgres": "npm:postgres@4.4.0"
 	}
 }

@@ -13,9 +13,9 @@ columns: |
   sku	TEXT
   asin	TEXT	true
   currency	TEXT	true
-  order_count	BIGINT
-  total_quantity_ordered	BIGINT	true
-  total_quantity_shipped	BIGINT	true
+  order_count	INTEGER
+  total_quantity_ordered	INTEGER	true
+  total_quantity_shipped	INTEGER	true
   total_price	NUMERIC	true
   total_tax	NUMERIC	true
   total_promo	NUMERIC	true
@@ -35,9 +35,9 @@ definition: |
   	o."doc"->>'SellerSKU' AS sku,
   	o."doc"->>'ASIN' AS asin,
   	(o."doc"->'ItemPrice')->>'CurrencyCode' AS currency,
-  	count(*) AS order_count,
-  	sum((o."doc"->'QuantityOrdered')::integer) AS total_quantity_ordered,
-  	sum((o."doc"->'QuantityShipped')::integer) AS total_quantity_shipped,
+  	count(*)::int AS order_count,
+  	sum((o."doc"->'QuantityOrdered')::integer)::int AS total_quantity_ordered,
+  	sum((o."doc"->'QuantityShipped')::integer)::int AS total_quantity_shipped,
   	sum(((o."doc"->'ItemPrice')->>'Amount')::numeric) AS total_price,
   	sum(((o."doc"->'ItemTax')->>'Amount')::numeric) AS total_tax,
   	sum(((o."doc"->'PromotionDiscount')->>'Amount')::numeric) AS total_promo,

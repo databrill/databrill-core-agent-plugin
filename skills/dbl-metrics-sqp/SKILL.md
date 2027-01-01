@@ -51,6 +51,13 @@ unavailable, never as 0%.
 - `keywords[]` — top queries. Low impression share on a high-`marketImpressions`
   term is an acquisition opportunity.
 
+`keywords[]` holds the top queries only. `meta.keywordCount` is how many were
+returned and `meta.totalKeywordCount` how many matched the request, so introduce
+the list as "the top X of Y" with those two numbers. When `meta.isTruncated` is
+true, never present the returned keywords as all of them, and do not add them up
+to a total; `meta.notice` says how to see others. `periods[]` covers every
+matching query, returned or not.
+
 Cart adds sit between clicks and purchases, so when click share is healthy and
 purchase share is weak, cart-add share says which of the two steps loses it.
 

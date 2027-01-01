@@ -10,6 +10,17 @@ requires `/rw` and existing write authority; see
 
 ## Available MCP tools
 
+`executeSql`, `writeSql` and `loadProducts` stop adding rows before their answer passes
+2 MiB of JSON, and `meta` says so. The answer of any other tool is refused when it is
+over 2 MiB: the call returns the error `RESULT_TOO_LARGE` without any data, which is
+not an empty answer, and `meta.notice` says what to do. A client may save a long answer
+to a file, and that file can hold the complete answer. Data the server left out,
+through the 2 MiB limit or through a tool's own row limit, is in no file. Request it
+with another call: a narrower one or, where the tool takes them, a higher row limit or
+the next `offset`. Never repeat a call that wrote something. A call that reached the
+server's time limit returns an error that says so instead, whatever the size of its
+answer.
+
 ### `listTables`
 
 Lists supported tables and views in the workspace's own schema, with their
@@ -146,6 +157,11 @@ impressions, clicks, cart adds and purchases with Amazon's market totals, and
 its share of each. SQP is reported
 by Amazon in week, month and quarter buckets, of which `loadSqp` takes week or
 month. SQP has thresholds and lags.
+
+The periods are complete for the request; the queries are the top ones by market
+impressions, up to `keywordLimit`. `meta.totalKeywordCount` is how many queries
+matched, `meta.keywordCount` how many were returned, and `meta.isTruncated` is true
+when some were left out; `meta.notice` then says how to see others.
 
 ### `loadRank`
 

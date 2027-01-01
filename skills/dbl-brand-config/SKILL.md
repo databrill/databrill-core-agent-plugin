@@ -48,7 +48,8 @@ same tables is `dbl-db`'s job.
 Anything outside this workspace's configuration tables fails with a privilege
 error and nothing is written; that includes every pipeline data table. `TRUNCATE`
 is refused as well — use `DELETE`. The statement runs inside one transaction
-under a 15-second timeout, which `meta.statementTimeoutMs` reports back, so split
+under a timeout of at most 15 seconds, the maximum that `meta.statementTimeoutMs`
+reports back; a hosted call with less time left gets a shorter one. So split
 a large seed into several calls rather than sending a whole catalogue in one
 statement.
 

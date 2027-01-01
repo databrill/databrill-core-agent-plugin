@@ -2,7 +2,7 @@ name: "amzms_v1__targets"
 kind: "table"
 access: "read"
 category: "Amazon Marketing Stream"
-description: "Latest Amazon Marketing Stream state of one advertising target, per (advertiser, marketplace, target). Newest-version-wins current state, not a change log. The target expression is in doc under exactly one of keywordTarget, productCategoryTarget or autoTarget, discriminated by targetType; adGroupId is null for campaign-level targets."
+description: "Latest Amazon Marketing Stream state of one advertising target, per (advertiser, marketplace, target). Newest-version-wins current state, not a change log. Earlier versions are in amzms_v1__targets_history, for stores with the targets history data set turned on; its description says how to read a target's bid at a past time. The target expression is in doc under exactly one of keywordTarget, productCategoryTarget or autoTarget, discriminated by targetType; adGroupId is null for campaign-level targets."
 primaryKey:
   - "advertiser_id"
   - "marketplace_id"

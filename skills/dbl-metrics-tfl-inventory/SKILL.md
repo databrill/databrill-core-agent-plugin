@@ -37,7 +37,8 @@ supplies it in the URL. TFL tools never infer a workspace from a country.
 
 Use `meta.snapshotDates` to report freshness per connector. Totals in `meta`
 reflect only rows returned after filters and `limit`; do not describe them as the
-whole account when `meta.isTruncated` is true.
+whole account when `meta.isTruncated` is true. `meta.notice` then says how to
+narrow the request.
 
 If `meta.missingTables` is non-empty, the TFL pipeline is unavailable in that
 workspace. Do not treat it as zero stock.

@@ -1,0 +1,25 @@
+name: "amzms_v1__targets_history"
+kind: "table"
+access: "read"
+category: "Amazon Marketing Stream"
+description: "Versions of one advertising target from Amazon Marketing Stream, one row per (advertiser, marketplace, target, version), for stores with the targets history data set turned on. When a version arrives, the target's rows older than 30 days are deleted except the newest of them, which was in effect when the 30 days began. A target's bid at time t is doc.bid of its latest row with lastUpdatedDateTime at or before t, the highest version among equal timestamps. When there is no such row, it is doc.bid in amzms_v1__targets if that row's lastUpdatedDateTime is at or before t; otherwise the bid at t is unknown. A version processed only while the data set was turned off has no row here, so for a time after it was turned off this reading can give an outdated bid. Some targets, such as negative ones, carry no bid."
+primaryKey:
+  - "advertiser_id"
+  - "marketplace_id"
+  - "targetId"
+  - "version"
+columns: |
+  name	type	nullable	description
+  advertiser_id	TEXT		Amazon Advertiser ID (same as merchantId)
+  marketplace_id	TEXT		Amazon Marketplace ID
+  targetId	TEXT		Amazon advertising target ID
+  version	INTEGER		Monotonic per-entity snapshot version; each version received is a row of its own
+  campaignId	TEXT		Parent campaign ID
+  adGroupId	TEXT	true	Parent ad group ID (absent on campaign-level targets)
+  adProduct	TEXT		Ad product, e.g. SPONSORED_PRODUCTS
+  targetType	TEXT		Target expression type, e.g. KeywordTarget / ProductCategoryTarget / AutoTarget
+  negative	BOOLEAN		Whether this is a negative target
+  state	TEXT		Target state (stream delivers ENABLED/PAUSED; ARCHIVE is silent)
+  creationDateTime	TIMESTAMPTZ		Entity creation timestamp (audit.creationDateTime)
+  lastUpdatedDateTime	TIMESTAMPTZ		Entity last-updated timestamp (audit.lastUpdatedDateTime)
+  doc	JSONB		Complete event payload as JSONB (full entity snapshot)

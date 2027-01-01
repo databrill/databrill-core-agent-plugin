@@ -351,8 +351,7 @@ run the source MCP over stdio from the full-stack repository:
 
 ```bash
 cd mcp-local
-DATABRILL_CONFIG='./databrill.config.json' deno run --allow-env --allow-net --allow-read \
-  bin/stdio.ts
+DATABRILL_CONFIG='./databrill.config.json' bun run bin/stdio.ts
 ```
 
 That developer workflow is not needed for normal client use and is not a client
